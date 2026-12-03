@@ -96,14 +96,23 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 20px}
 .plan.hot{border:2px solid var(--red2);box-shadow:0 20px 60px rgb(206 1 14/.25)}
 .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.plan h3{margin:0 0 10px;font-size:22px}
+.plan h3{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red2)}
+.plan .goal{margin:6px 0 6px;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.plan .for{margin:0 0 16px;color:var(--soft);font-size:14px}
+.plan .pay{padding:14px 0 12px;border-top:1px solid var(--line)}
+.plan .lbl{display:block;color:var(--soft);font-size:13px;margin-bottom:2px}
 .plan .old{color:var(--soft);text-decoration:line-through;font-size:15px}
-.plan .price{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.plan .price small{font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
-.plan .mo{margin:8px 0 16px;color:#d4d4d8;font-size:15px}.plan .mo b{font-size:18px;color:#fff}
-.plan ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;flex:1}
-.plan li::before{content:"✓";color:var(--red2);font-weight:800;margin-right:8px}
-.plan .btn{width:100%;font-size:16px}
+.plan .price{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.plan .mo{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 18px;padding:12px 14px;border-radius:14px;background:rgb(255 255 255/.04);border:1px solid var(--line);color:var(--soft);font-size:14px}
+.plan .price .from{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+.plan .fine{margin:-8px 0 16px;color:var(--soft);font-size:13px}
+.plan .mo b{font-size:20px;color:#fff}.plan .mo small{font-size:13px;font-weight:500;color:var(--soft)}
+.plan ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;line-height:1.4;flex:1;align-content:start}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--red2);font-weight:800}
+.plan li.all{padding-left:0;color:var(--soft);font-size:14px}.plan li.all::before{content:none}
+.plan .btn{width:100%;font-size:15px;text-align:center}
+.incl{max-width:760px;margin:22px auto 0;text-align:center;color:var(--soft);font-size:14px}.incl b{color:var(--ink)}
 .final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
 .final p{color:var(--soft);margin:-12px 0 22px}
 .faq{display:grid;gap:10px;max-width:760px;margin:0 auto}
@@ -145,7 +154,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
     <div class="ctas">
       <a class="btn wa big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
     </div>
-    <p class="note">Te respondemos al instante · −25 % para los 5 primeros</p>
+    <p class="note">Te respondemos al instante · Precio de lanzamiento para los 5 primeros</p>
     <div class="chans">
       <span class="ch"><img src="img/ic-whatsapp.png" alt="">WhatsApp Business</span>
       <span class="ch"><img src="img/ic-instagram.png" alt="">Instagram</span>
@@ -179,34 +188,55 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
 </div></section>
 
 <section id="planes"><div class="wrap">
-  <h2 class="center">Planes</h2>
-  <div class="founder"><b>🔥 −25 % en la implementación</b><span>Solo los 5 primeros negocios</span></div>
+  <h2 class="center">¿Qué quieres que pase en tu negocio?</h2>
+  <div class="founder"><b>🔥 Precio de lanzamiento para los primeros 5 negocios</b><span>Tu mensualidad no sube durante 12 meses</span></div>
   <div class="plans">
     <article class="plan">
       <h3>Estándar</h3>
-      <span class="old">S/ 900</span>
-      <div class="price">S/ 675 <small>pago único</small></div>
-      <div class="mo">+ <b>S/ 350</b> al mes</div>
-      <ul><li>WhatsApp 24/7</li><li>Respuestas humanizadas</li><li>Fotos, videos y catálogo</li></ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Estándar (S/ 675 con el −25 %).">Elegir Estándar</a>
+      <p class="goal">Tu WhatsApp responde solo</p>
+      <p class="for">Para ti si pierdes ventas por no contestar a tiempo.</p>
+      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price">S/ 490</div></div>
+      <div class="mo"><span>Mensualidad</span><b>S/ 249<small>/mes</small></b></div>
+      <ul>
+        <li>Ningún cliente se queda sin respuesta, ni de noche ni el domingo.</li>
+        <li>Tus clientes ven fotos, videos y precios al instante, sin que tú busques nada.</li>
+        <li>Cuando alguien quiere hablar contigo, te avisa al celular.</li>
+      </ul>
+      <a class="btn ghost" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar).">Quiero que mi WhatsApp responda solo</a>
     </article>
     <article class="plan hot"><span class="tag">Recomendado</span>
       <h3>Pro</h3>
-      <span class="old">S/ 1,800</span>
-      <div class="price">S/ 1,350 <small>pago único</small></div>
-      <div class="mo">+ <b>S/ 600</b> al mes</div>
-      <ul><li>Todo lo del Estándar</li><li>WhatsApp, Instagram y Facebook</li><li>Toma los pedidos y los anota por ti</li></ul>
-      <a class="btn wa" href="#" data-wa="Hola ATS, me interesa el plan Pro (S/ 1,350 con el −25 %)."><svg><use href="#wa"/></svg>Elegir Pro</a>
+      <p class="goal">Vende en todas tus redes y deja de anotar pedidos</p>
+      <p class="for">Para ti si te escriben por WhatsApp, Instagram y Facebook.</p>
+      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price">S/ 990</div></div>
+      <div class="mo"><span>Mensualidad</span><b>S/ 449<small>/mes</small></b></div>
+      <ul>
+        <li class="all">Todo lo del Estándar, y además:</li>
+        <li>Atiende WhatsApp, Instagram y Facebook a la vez: no se pierde ningún mensaje.</li>
+        <li><b>Regatea por ti</b> dentro de los descuentos que tú decides, y cierra la venta sin rebajar de más.</li>
+        <li>Toma el pedido y lo deja anotado: se acabaron los cuadernos y los pedidos olvidados.</li>
+        <li>Te avisa cuando un cliente está listo para pagar.</li>
+      </ul>
+      <a class="btn wa" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Quiero vender en todas mis redes</a>
     </article>
     <article class="plan">
       <h3>Premium</h3>
-      <span class="old">S/ 3,000</span>
-      <div class="price">S/ 2,250 <small>pago único</small></div>
-      <div class="mo">+ <b>S/ 950</b> al mes</div>
-      <ul><li>Todo lo del Pro</li><li>Aviso de clientes listos</li><li>Negocia con tus descuentos</li><li>CRM: controla tus ventas y clientes en un solo panel</li></ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Premium (S/ 2,250 con el −25 %).">Elegir Premium</a>
+      <p class="goal">Tu equipo vende más, con todo bajo control</p>
+      <p class="for">Para ti si tienes un equipo y quieres seguir cada venta.</p>
+      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price"><small class="from">Desde</small> S/ 1,790</div></div>
+      <div class="mo"><span>Mensualidad</span><b><small class="from">desde</small> S/ 749<small>/mes</small></b></div>
+      <p class="fine">El precio final depende del tamaño de tu equipo; te lo confirmamos antes de empezar.</p>
+      <ul>
+        <li class="all">Todo lo del Pro, y además:</li>
+        <li><b>La IA más avanzada, de OpenAI y Anthropic:</b> entiende audios, preguntas difíciles y regateos complicados sin inventar precios.</li>
+        <li>Ves a todos tus clientes y tus ventas en un solo panel.</li>
+        <li>Tu equipo entra a la conversación cuando hace falta, y el cliente sigue atendido sin cortes.</li>
+        <li>Sabes a quién volver a escribir, para que ninguna venta se enfríe.</li>
+      </ul>
+      <a class="btn ghost" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo.">Quiero el plan Premium</a>
     </article>
   </div>
+  <p class="incl"><b>La mensualidad incluye:</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.</p>
 </div></section>
 
 <section><div class="wrap">
