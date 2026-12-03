@@ -4,322 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATS Automatización · Asistente con IA para tu negocio</title>
-<meta name="description" content="Automatic Systems (ATS): un asistente con IA que atiende WhatsApp, Instagram y Facebook las 24 horas, cotiza, toma pedidos y te avisa cuando hay un cliente listo para comprar.">
+<meta name="description" content="Asistente con IA humanizado para WhatsApp, Instagram y Facebook: responde 24/7, envía fotos y catálogo, toma pedidos y cobra con QR. Automatic Systems (ATS).">
 <meta name="theme-color" content="#ce010e">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ATS Automatización · Tu negocio responde solo, las 24 horas">
-<meta property="og:description" content="Asistente con IA para WhatsApp, Instagram y Facebook. Cotiza, toma pedidos y te avisa cuando hay un cliente listo.">
+<meta property="og:title" content="ATS · Tu negocio vende solo, las 24 horas">
+<meta property="og:description" content="Asistente con IA para WhatsApp, Instagram y Facebook. Responde, envía fotos y cobra con QR.">
 <meta property="og:image" content="https://automatic-systems-ats.github.io/automatizacion/img/og.jpg">
 <meta property="og:url" content="https://automatic-systems-ats.github.io/automatizacion/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080b;--card:#111318;--card2:#161922;--line:#23262f;--ink:#f4f4f5;--soft:#a1a1aa;--red:#ce010e;--red2:#ff2433;--wa:#25d366;--ig:#e1306c;--ms:#0084ff}
+:root{--bg:#07080b;--card:#111318;--card2:#161922;--line:#23262f;--ink:#f4f4f5;--soft:#a1a1aa;--red:#ce010e;--red2:#ff2433;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(5vw,16px)}
 header{position:sticky;top:0;z-index:20;background:rgb(7 8 11/.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;min-height:64px}
-.bar img{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain}
+.bar{display:flex;align-items:center;gap:12px;min-height:62px}
+.bar img{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain}
 .brand{font-weight:800;line-height:1.1}.brand small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .bar .cta{margin-left:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font:500 16px Rubik,sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
-.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#e0101d}
-.btn.ghost{background:rgb(255 255 255/.06);color:#fff;border:1px solid rgb(255 255 255/.18)}
-.btn.sm{padding:10px 14px;min-height:42px;font-size:14px;border-radius:12px}
-.wa-ico{width:20px;height:20px;flex:none}
-/* HERO */
-.hero{position:relative;padding:clamp(32px,6vw,72px) 0 clamp(40px,6vw,80px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 78% 45%,rgb(206 1 14/.28),transparent 70%),radial-gradient(ellipse 40% 50% at 10% 10%,rgb(37 211 102/.08),transparent 70%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:15px 22px;font:700 17px Rubik,sans-serif;text-decoration:none;cursor:pointer;min-height:54px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.wa{background:var(--wa);color:#05310f;box-shadow:0 10px 30px rgb(37 211 102/.3)}
+.btn.ghost{background:rgb(255 255 255/.06);color:#fff;border:1px solid rgb(255 255 255/.18);font-weight:500}
+.btn.sm{padding:9px 14px;min-height:42px;font-size:14px;border-radius:12px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.big{font-size:19px;padding:18px 28px;min-height:62px}
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 80% 45%,rgb(206 1 14/.28),transparent 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#ff6b74}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgb(37 211 102/.2);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgb(37 211 102/0)}}
-h1{font-size:clamp(38px,6.2vw,70px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 14px;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,68px);line-height:1.02;letter-spacing:-.025em;margin:12px 0;font-weight:800;text-wrap:balance}
 h1 em{font-style:normal;color:var(--red2)}
-.lead{color:#d4d4d8;font-size:clamp(17px,1.8vw,20px);max-width:36ch;margin:0 0 24px}
+.lead{color:#d4d4d8;font-size:clamp(18px,1.8vw,21px);max-width:30ch;margin:0 0 22px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.chans{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--soft);font-size:14px;align-items:center}
-.chans span{display:inline-flex;align-items:center;gap:6px}
-.chans .lab{width:100%;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
-.chans .ch{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;color:#fff;font-weight:500;font-size:15px;gap:8px}
-.chans .ch img{width:28px;height:28px;object-fit:contain}
-/* TELÉFONO con chat animado */
-.phone{justify-self:center;width:min(330px,88vw);aspect-ratio:9/18.5;border-radius:44px;background:#0b0d12;border:10px solid #1c1f27;box-shadow:0 0 0 1px #2c303a,0 30px 80px rgb(0 0 0/.6),0 0 90px rgb(206 1 14/.18);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.chans{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.ch{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500;font-size:15px}
+.ch img{width:28px;height:28px}
+.phone{justify-self:center;width:min(320px,86vw);aspect-ratio:9/18;border-radius:44px;background:#0b0d12;border:10px solid #1c1f27;box-shadow:0 0 0 1px #2c303a,0 30px 80px rgb(0 0 0/.6),0 0 90px rgb(206 1 14/.18);overflow:hidden;display:flex;flex-direction:column}
 .phone .top{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:#12151c;border-bottom:1px solid #1f232c}
 .phone .top img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain}
 .phone .top b{display:block;font-size:14px}.phone .top small{color:var(--wa);font-size:12px}
 .chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background:radial-gradient(circle at 30% 20%,#141824,#0b0d12)}
-.msg{max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.98);animation:in .35s forwards}
+.msg{max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(8px);animation:in .35s forwards}
 .msg.c{align-self:flex-end;background:#1f6f43;border-bottom-right-radius:4px}
 .msg.b{align-self:flex-start;background:#1d212b;border-bottom-left-radius:4px}
-.msg.media{padding:5px;width:62%}.msg.media .ph{height:110px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:30px;position:relative;overflow:hidden}.msg.qr .ph{height:auto;aspect-ratio:1;padding:6px;display:block}.msg.qr .ph img{height:auto;width:100%}.msg.media .ph img{width:100%;height:100%;object-fit:contain}.msg.media .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgb(255 255 255/.12),transparent 60%)}.msg.media .cap{padding:6px 7px 3px;font-size:12.5px;color:#d4d4d8}
+.msg.media{padding:5px;width:60%}
+.msg.media .ph{border-radius:12px;background:#fff;overflow:hidden}
+.msg.media .ph img{width:100%;height:104px;object-fit:contain}
+.msg.qr .ph{padding:6px}.msg.qr .ph img{height:auto}
+.msg.media .cap{padding:6px 7px 3px;font-size:12.5px;color:#d4d4d8}
 .msg.sys{align-self:center;background:rgb(206 1 14/.18);border:1px solid rgb(255 36 51/.5);color:#ffd2d5;font-size:12.5px;text-align:center}
-.typing{align-self:flex-start;background:#1d212b;border-radius:16px;padding:10px 14px;display:flex;gap:4px;animation:in .2s forwards;opacity:0}
+.typing{align-self:flex-start;background:#1d212b;border-radius:16px;padding:10px 14px;display:flex;gap:4px;opacity:0;animation:in .2s forwards}
 .typing i{width:6px;height:6px;border-radius:50%;background:#8b8f99;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
-@keyframes in{to{opacity:1;transform:none}}
-.ph-foot{padding:10px 12px 14px;background:#12151c;border-top:1px solid #1f232c;color:#6b7080;font-size:12px;display:flex;align-items:center;gap:8px}
-.ph-foot span{flex:1;background:#1a1e27;border-radius:999px;padding:8px 12px}
-/* SECCIONES */
-section{padding:clamp(48px,7vw,96px) 0}
-.kicker{color:#ff6b74;font-weight:500;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
-h2{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 12px;font-weight:800;text-wrap:balance}
-.sub{color:var(--soft);max-width:60ch;margin:0 0 32px;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px}
-.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgb(206 1 14/.14);border:1px solid rgb(255 36 51/.35);margin-bottom:16px}
-.card .ic svg{width:26px;height:26px}
-.card h3{margin:0 0 8px;font-size:20px}
-.card p{margin:0 0 12px;color:var(--soft)}
-.card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
-.card li::before{content:"✓";color:var(--red2);font-weight:800;margin-right:8px}
-/* DEMO */
-.demo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center}
-.vbox{width:min(360px,88vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px rgb(0 0 0/.55);position:relative;justify-self:center}
+@keyframes dot{50%{opacity:.25}}@keyframes in{to{opacity:1;transform:none}}
+.ph-foot{padding:10px 12px 14px;background:#12151c;border-top:1px solid #1f232c;color:#6b7080;font-size:12px}
+.ph-foot span{display:block;background:#1a1e27;border-radius:999px;padding:8px 12px}
+section{padding:clamp(44px,6vw,84px) 0}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;font-weight:800;text-wrap:balance}
+.center{text-align:center}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center}
+.feat .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgb(206 1 14/.14);border:1px solid rgb(255 36 51/.35)}
+.feat b{display:block;font-size:17px;line-height:1.25}
+.feat span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.vbox{width:min(340px,86vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px rgb(0 0 0/.55);position:relative;margin:0 auto}
 .vbox video{width:100%;height:100%;object-fit:cover}
-.vbox .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgb(0 0 0/0) 40%,rgb(0 0 0/.55));border:0;cursor:pointer;color:#fff}
+.vbox .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgb(0 0 0/0) 40%,rgb(0 0 0/.55));border:0;cursor:pointer}
 .vbox .play span{width:78px;height:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 10px rgb(206 1 14/.25)}
 .vbox .play svg{width:30px;height:30px;margin-left:4px}
-.vbox .dur{position:absolute;left:14px;bottom:14px;background:rgb(0 0 0/.6);padding:4px 10px;border-radius:999px;font-size:13px;pointer-events:none}
-.points{display:grid;gap:14px;margin:0;padding:0;list-style:none}
-.points li{display:flex;gap:12px;align-items:flex-start;color:#d4d4d8}
-.points b{color:#fff}
-.points .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px}
-/* PASOS */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
-.step{border-top:3px solid var(--red);background:var(--card);border-radius:0 0 20px 20px;padding:22px}
-.step b{display:block;font-size:13px;color:#ff6b74;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--soft)}
-/* PARA QUIÉN */
-.who{display:flex;flex-wrap:wrap;gap:10px}
-.who span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
-/* OFERTA */
-.offer{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,5vw,56px);background:linear-gradient(135deg,#ce010e,#7a0008);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.offer::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:30px solid rgb(255 255 255/.08)}
-.offer h2{margin:6px 0 8px}
-.offer p{margin:0;color:#ffe1e3;max-width:52ch}
-.offer .big{font-size:clamp(56px,9vw,110px);font-weight:800;line-height:.9;letter-spacing:-.04em}
-.offer .btn{background:#fff;color:#b0000c;position:relative;z-index:1}
-.offer small{display:block;margin-top:10px;color:#ffc9cd;font-size:13px}
-/* PLANES */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.after{display:flex;justify-content:center;margin-top:20px}
+.founder{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;margin:0 auto 26px;padding:12px 18px;border-radius:16px;background:linear-gradient(135deg,#ce010e,#7a0008);max-width:640px;text-align:center}
+.founder b{font-size:17px}.founder span{color:#ffd2d5;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 20px}
 .plan.hot{border:2px solid var(--red2);box-shadow:0 20px 60px rgb(206 1 14/.25)}
 .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.plan h3{margin:0;font-size:22px}
-.plan .for{color:var(--soft);font-size:14px;margin:4px 0 16px}
-.plan .old{color:var(--soft);text-decoration:line-through;font-size:16px}
-.plan .price{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.plan .price small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
-.plan .save{display:inline-block;margin:8px 0 4px;background:rgb(37 211 102/.14);color:#4ade80;border:1px solid rgb(37 211 102/.35);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
-.plan .mo{margin:10px 0 18px;padding:10px 12px;border-radius:12px;background:#0c0e13;border:1px solid var(--line);font-size:15px}
-.plan .mo b{font-size:20px}
-.plan ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;flex:1}
+.plan h3{margin:0 0 10px;font-size:22px}
+.plan .old{color:var(--soft);text-decoration:line-through;font-size:15px}
+.plan .price{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.plan .price small{font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+.plan .mo{margin:8px 0 16px;color:#d4d4d8;font-size:15px}.plan .mo b{font-size:18px;color:#fff}
+.plan ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;flex:1}
 .plan li::before{content:"✓";color:var(--red2);font-weight:800;margin-right:8px}
-.plan li.inh{color:var(--soft)}.plan li.inh::before{content:"＋";color:var(--soft)}
-.plan .btn{width:100%}
-.founder{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 28px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#ce010e,#7a0008)}
-.founder b{font-size:18px}.founder span{color:#ffd2d5;font-size:14px}
-/* FAQ */
-.faq{display:grid;gap:10px;max-width:820px}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--red2);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:10px 0 0;color:var(--soft)}
-footer{border-top:1px solid var(--line);padding:32px 0 100px;color:var(--soft);font-size:14px}
-footer .fg{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
-footer a{color:#fff}
-.float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgb(0 0 0/.45);animation:pulse2 2.4s infinite}
-.float svg{width:32px;height:32px}
-@keyframes pulse2{50%{box-shadow:0 10px 30px rgb(0 0 0/.45),0 0 0 10px rgb(37 211 102/0)}0%{box-shadow:0 10px 30px rgb(0 0 0/.45),0 0 0 0 rgb(37 211 102/.5)}}
+.plan .btn{width:100%;font-size:16px}
+.final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
+.final p{color:var(--soft);margin:-12px 0 22px}
+.faq{display:grid;gap:10px;max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px}
+summary{cursor:pointer;font-weight:500;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red2);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);font-size:14px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgb(7 8 11/0),rgb(7 8 11/.95) 35%);display:none}
+.sticky .btn{width:100%}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgb(0 0 0/.45)}
+.float svg{width:34px;height:34px}
 @media(max-width:860px){
-  .hgrid,.demo{grid-template-columns:1fr}
-  .cards,.steps,.plans{grid-template-columns:1fr}
-  .plan.hot{order:-1}
-  .offer{grid-template-columns:1fr}
-  .bar .cta span{display:none}
+  .hgrid{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{grid-template-columns:1fr}.plan.hot{order:-1}
+  .bar .cta{display:none}
+  .sticky{display:block}.float{display:none}
+  .ctas .btn{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.msg,.typing{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></symbol></svg>
 
 <header><div class="wrap bar">
-  <img src="img/logo.webp" alt="ATS" width="42" height="42">
+  <img src="img/logo.webp" alt="ATS" width="40" height="40">
   <div class="brand">Automatic Systems<small>Automatización con IA</small></div>
-  <a class="btn red sm cta" href="#" data-wa="Hola ATS, quiero información del asistente con IA para mi negocio.">
-    <svg class="wa-ico" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
-    <span>Escríbenos</span></a>
+  <a class="btn wa sm cta" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos</a>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap hgrid">
   <div>
     <span class="eyebrow"><i></i>Atiende 24/7 · como una persona</span>
-    <h1>Tu negocio <em>responde solo</em>, las 24 horas.</h1>
-    <p class="lead">Un asistente con IA que conversa como una persona: <b>envía fotos, videos y tu catálogo</b>, cotiza y toma pedidos.</p>
+    <h1>Tu negocio <em>vende solo</em>, las 24 horas.</h1>
+    <p class="lead">Un asistente con IA responde tus chats, envía fotos y cobra con QR.</p>
     <div class="ctas">
-      <a class="btn red" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio. ¿Me cuentan cómo funciona?">
-        <svg class="wa-ico" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
-        Quiero mi asistente</a>
-      <a class="btn ghost" href="#planes">Ver planes y precios</a>
-      <a class="btn ghost" href="#demo">▶ Ver demo (3:47)</a>
+      <a class="btn wa big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="btn ghost" href="#planes">Ver precios</a>
     </div>
-    <div class="chans"><span class="lab">Funciona en:</span>
-      <span class="ch"><img src="img/ic-whatsapp.png" alt="" width="28" height="28">WhatsApp Business</span>
-      <span class="ch"><img src="img/ic-instagram.png" alt="" width="28" height="28">Instagram</span>
-      <span class="ch"><img src="img/ic-facebook.png" alt="" width="28" height="28">Facebook</span>
+    <p class="note">Te respondemos al instante · −25 % para los 5 primeros</p>
+    <div class="chans">
+      <span class="ch"><img src="img/ic-whatsapp.png" alt="">WhatsApp Business</span>
+      <span class="ch"><img src="img/ic-instagram.png" alt="">Instagram</span>
+      <span class="ch"><img src="img/ic-facebook.png" alt="">Facebook</span>
     </div>
   </div>
   <div class="phone" aria-label="Ejemplo de conversación con el asistente">
-    <div class="top"><img src="img/logo.webp" alt=""><div><b>Tu negocio</b><small>● en línea · responde al instante</small></div></div>
+    <div class="top"><img src="img/logo.webp" alt=""><div><b>Tu negocio</b><small>● en línea</small></div></div>
     <div class="chat" id="chat"></div>
     <div class="ph-foot"><span>Escribe un mensaje</span></div>
   </div>
 </div></div>
 
-<section id="servicios"><div class="wrap">
-  <span class="kicker">Qué hace por ti</span>
-  <h2>Deja de perder clientes por no contestar a tiempo.</h2>
-  <p class="sub">Si nadie responde a las 11 de la noche, el cliente le compra a otro. Tu asistente responde en segundos.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2433" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
-      <h3>Asistente con IA humanizado</h3>
-      <p>Conversa como una persona, con calidez: tus clientes no sienten que hablan con un robot.</p>
-      <ul><li>Atiende 24/7 en WhatsApp, Instagram y Facebook</li><li>Responde dudas y precios al instante</li><li>Envía fotos, videos y tu catálogo</li><li>Entiende notas de voz</li><li>Cotiza y negocia dentro de tus reglas</li><li>Si el cliente lo pide, lo pasa a una persona</li></ul>
-    </article>
-    <article class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2433" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
-      <h3>Catálogo y pedidos automáticos</h3>
-      <p>Conectado a tu Google Sheets: cambias un precio y el asistente ya lo sabe.</p>
-      <ul><li>Muestra tus productos con fotos, videos, precio y stock</li><li>Registra cada pedido solo</li><li>Sin programas complicados</li></ul>
-    </article>
-    <article class="card">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2433" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-      <h3>Aviso de clientes listos</h3>
-      <p>Te llega un aviso al celular cuando alguien está listo para comprar.</p>
-      <ul><li>Tú solo cierras la venta</li><li>Sabes quién es y qué quiere</li><li>Nada se queda sin responder</li></ul>
-    </article>
+<section><div class="wrap">
+  <h2 class="center">Lo que hace por ti</h2>
+  <div class="feats">
+    <div class="feat"><div class="ic">💬</div><b>Responde como una persona</b><span>24/7, sin sonar a robot</span></div>
+    <div class="feat"><div class="ic">📸</div><b>Envía fotos, videos y catálogo</b><span>Tus productos al instante</span></div>
+    <div class="feat"><div class="ic">🧾</div><b>Toma pedidos y cobra</b><span>Con QR de Yape</span></div>
+    <div class="feat"><div class="ic">🔔</div><b>Te avisa cuando hay venta</b><span>Tú solo cierras</span></div>
   </div>
 </div></section>
 
-<section id="demo"><div class="wrap demo">
-  <div>
-    <span class="kicker">Demo real</span>
-    <h2>Mira cómo atiende a un cliente, de principio a fin.</h2>
-    <p class="sub">Grabado en un celular, sin cortes.</p>
-    <ul class="points">
-      <li><span class="n">1</span><span><b>El cliente escribe</b> a cualquier hora, por WhatsApp, Instagram o Facebook.</span></li>
-      <li><span class="n">2</span><span><b>El asistente responde</b> con fotos, videos, precios y condiciones de tus productos.</span></li>
-      <li><span class="n">3</span><span><b>Te avisa</b> cuando el cliente está listo, para que tú cierres la venta.</span></li>
-    </ul>
-  </div>
+<section id="demo"><div class="wrap center">
+  <h2>Míralo atender a un cliente real</h2>
   <div class="vbox">
     <video id="vdemo" src="media/demo.mp4" poster="media/demo-poster.webp" preload="metadata" playsinline controls></video>
-    <button class="play" id="vplay" aria-label="Reproducir demo"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span></button>
-    <span class="dur" id="vdur">3:47</span>
+    <button class="play" id="vplay" aria-label="Reproducir demo (3:47)"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span></button>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <span class="kicker">Cómo empezamos</span>
-  <h2>Listo en 3 pasos. Tú no tocas nada técnico.</h2>
-  <div class="steps">
-    <div class="step"><b>Paso 1</b><h3>Conversamos</h3><p>Nos cuentas cómo vendes y qué ofreces.</p></div>
-    <div class="step"><b>Paso 2</b><h3>Instalamos y entrenamos</h3><p>Lo configuramos con tu información y tus redes.</p></div>
-    <div class="step"><b>Paso 3</b><h3>Tú vendes</h3><p>Él atiende 24/7; tú cierras las ventas.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <span class="kicker">Para quién es</span>
-  <h2>Para negocios que reciben muchos mensajes.</h2>
-    <div class="who"><span>🛍️ Tiendas</span><span>🏪 MYPES</span><span>🏢 Empresas medianas</span><span>📦 Ventas por redes</span><span>🔧 Servicios técnicos</span><span>🍔 Restaurantes y delivery</span></div>
+  <div class="after"><a class="btn wa" href="#" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
 </div></section>
 
 <section id="planes"><div class="wrap">
-  <span class="kicker">Planes</span>
-  <h2>Elige el plan para tu negocio</h2>
-  <div class="founder"><b>🔥 Precio Fundador: −25 % en la implementación</b><span>Solo para los 5 primeros negocios · la mensualidad no cambia</span></div>
+  <h2 class="center">Planes</h2>
+  <div class="founder"><b>🔥 −25 % en la implementación</b><span>Solo los 5 primeros negocios</span></div>
   <div class="plans">
     <article class="plan">
-      <h3>Estándar</h3><p class="for">Para empezar a automatizar</p>
-      <span class="old">Implementación S/ 900</span>
+      <h3>Estándar</h3>
+      <span class="old">S/ 900</span>
       <div class="price">S/ 675 <small>pago único</small></div>
-      <span class="save">Ahorras S/ 225</span>
       <div class="mo">+ <b>S/ 350</b> al mes</div>
-      <ul><li>Asistente con IA humanizado 24/7 en WhatsApp</li><li>Responde dudas, precios y notas de voz</li><li>Envía fotos, videos y catálogo</li><li>Deriva a un asesor cuando el cliente lo pide</li><li>Instalación y configuración incluidas</li></ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Estándar del asistente con IA con el precio fundador (-25 %).">Quiero el plan Estándar</a>
+      <ul><li>WhatsApp 24/7</li><li>Respuestas humanizadas</li><li>Fotos, videos y catálogo</li></ul>
+      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Estándar (S/ 675 con el −25 %).">Elegir Estándar</a>
     </article>
     <article class="plan hot"><span class="tag">Recomendado</span>
-      <h3>Pro</h3><p class="for">Para vender en todas tus redes</p>
-      <span class="old">Implementación S/ 1,800</span>
+      <h3>Pro</h3>
+      <span class="old">S/ 1,800</span>
       <div class="price">S/ 1,350 <small>pago único</small></div>
-      <span class="save">Ahorras S/ 450</span>
       <div class="mo">+ <b>S/ 600</b> al mes</div>
-      <ul><li class="inh">Todo lo del plan Estándar</li><li>WhatsApp, Instagram y Facebook</li><li>Catálogo conectado a Google Sheets</li><li>Toma y registra pedidos automáticamente</li></ul>
-      <a class="btn red" href="#" data-wa="Hola ATS, me interesa el plan Pro del asistente con IA con el precio fundador (-25 %).">Quiero el plan Pro</a>
+      <ul><li>Todo lo del Estándar</li><li>WhatsApp, Instagram y Facebook</li><li>Pedidos automáticos</li></ul>
+      <a class="btn wa" href="#" data-wa="Hola ATS, me interesa el plan Pro (S/ 1,350 con el −25 %)."><svg><use href="#wa"/></svg>Elegir Pro</a>
     </article>
     <article class="plan">
-      <h3>Premium</h3><p class="for">Para negocios con mucho movimiento</p>
-      <span class="old">Implementación S/ 3,000</span>
+      <h3>Premium</h3>
+      <span class="old">S/ 3,000</span>
       <div class="price">S/ 2,250 <small>pago único</small></div>
-      <span class="save">Ahorras S/ 750</span>
       <div class="mo">+ <b>S/ 950</b> al mes</div>
-      <ul><li class="inh">Todo lo del plan Pro</li><li>Aviso al celular de clientes listos para comprar</li><li>Cotiza y negocia con tus reglas de descuento</li><li>Atención prioritaria y ajustes continuos</li></ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Premium del asistente con IA con el precio fundador (-25 %).">Quiero el plan Premium</a>
+      <ul><li>Todo lo del Pro</li><li>Aviso de clientes listos</li><li>Negocia con tus descuentos</li></ul>
+      <a class="btn ghost" href="#" data-wa="Hola ATS, me interesa el plan Premium (S/ 2,250 con el −25 %).">Elegir Premium</a>
     </article>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <span class="kicker">Preguntas frecuentes</span>
-  <h2>Lo que más nos preguntan</h2>
+  <div class="final center">
+    <h2>¿Listo para vender en automático?</h2>
+    <p>Escríbenos y te lo explicamos en 2 minutos.</p>
+    <a class="btn wa big" href="#" data-wa="Hola ATS, quiero empezar con el asistente con IA."><svg><use href="#wa"/></svg>Hablar por WhatsApp</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="center">Preguntas rápidas</h2>
   <div class="faq">
-    <details><summary>¿Se nota que es un robot?</summary><p>No. Está entrenado para responder de forma cercana y natural, como lo haría una persona de tu equipo.</p></details>
-    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros lo instalamos y lo dejamos funcionando. Tú solo nos das la información de tu negocio.</p></details>
-    <details><summary>¿En qué redes funciona?</summary><p>WhatsApp Business, Instagram y Facebook (Messenger).</p></details>
-    <details><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente lo deriva a un asesor de tu equipo.</p></details>
-    <details><summary>¿Puede enviar fotos y videos de mis productos?</summary><p>Sí. El asistente envía fotos, videos y tu catálogo cuando el cliente pregunta por un producto.</p></details>
-    <details><summary>¿Cómo actualizo mis precios?</summary><p>Los cambias en tu hoja de Google Sheets y el asistente los usa automáticamente.</p></details>
-    <details><summary>¿Cuánto cuesta?</summary><p>Hay 3 planes: Estándar, Pro y Premium. Pagas una sola vez la implementación (con −25 % de Precio Fundador para los 5 primeros) y luego una mensualidad. Mira los precios en la sección <a href="#planes">Planes</a>.</p></details>
+    <details><summary>¿Se nota que es un robot?</summary><p>No. Responde de forma cercana y natural, como una persona de tu equipo.</p></details>
+    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros lo instalamos y lo dejamos funcionando.</p></details>
+    <details><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente lo pasa a un asesor de tu equipo.</p></details>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap fg">
-  <div><b style="color:#fff">Automatic Systems (ATS)</b><br>Automatización con IA y cámaras de seguridad</div>
-  <div>WhatsApp <a href="#" data-wa="Hola ATS, quiero información del asistente con IA.">967 580 181</a></div>
-</div></footer>
+<footer><div class="wrap">Automatic Systems (ATS) · Automatización con IA y cámaras de seguridad</div></footer>
 
-<a class="float" href="#" data-wa="Hola ATS, quiero información del asistente con IA para mi negocio." aria-label="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<div class="sticky"><a class="btn wa" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a></div>
+<a class="float" href="#" data-wa="Hola ATS, quiero información del asistente con IA." aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
 {
 const WA='51967580181';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-// chat animado (ejemplo)
-const S=[['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],['media','EZVIZ H6c · 2K · S/ 109'],['c','¿Me las dejas en S/ 95 si llevo 2?'],['b','Por 2 unidades te las dejo en S/ 99 c/u. ¿Te las separo?'],['c','Ya, sepáramelas 🙌'],['b','¡Listo! Pedido registrado ✅ Aquí tienes el QR para pagar con Yape:'],['qr','Total S/ 198.00'],['sys','🎯 Aviso al dueño: cliente listo para comprar']];
-const chat=document.getElementById('chat');let i=0,timer=null;
+const S=[['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],['media','EZVIZ H6c · 2K · S/ 109'],['c','¿Me las dejas en S/ 95 si llevo 2?'],['b','Por 2 te las dejo en S/ 99 c/u. ¿Te las separo?'],['c','Ya, sepáramelas 🙌'],['b','¡Listo! ✅ Aquí tienes el QR para pagar con Yape:'],['qr','Total S/ 198.00'],['sys','🎯 Aviso al dueño: cliente listo para comprar']];
+const chat=document.getElementById('chat');let i=0;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function add(k,t){const d=document.createElement('div');if(k==='qr'){d.className='msg b media qr';d.innerHTML='<div class="ph"><img src="img/qr-pago.png" alt="QR de pago"></div>';const c=document.createElement('div');c.className='cap';c.innerHTML='<b style="color:#c084fc">Yape</b> · ';c.appendChild(document.createTextNode(t));d.appendChild(c)}else if(k==='media'){d.className='msg b media';d.innerHTML='<div class="ph"><img src="img/producto-demo.webp" alt=""></div>';const c=document.createElement('div');c.className='cap';c.textContent=t;d.appendChild(c)}else{d.className='msg '+k;d.textContent=t}chat.appendChild(d);while(chat.children.length>6)chat.firstChild.remove()}
-function next(){if(i>=S.length){timer=setTimeout(()=>{chat.innerHTML='';i=0;next()},3500);return}
+function add(k,t){const d=document.createElement('div');
+  if(k==='media'||k==='qr'){d.className='msg b media'+(k==='qr'?' qr':'');d.innerHTML='<div class="ph"><img src="img/'+(k==='qr'?'qr-pago.png':'producto-demo.webp')+'" alt=""></div><div class="cap"></div>';const c=d.querySelector('.cap');if(k==='qr')c.innerHTML='<b style="color:#c084fc">Yape</b> · ';c.appendChild(document.createTextNode(t))}
+  else{d.className='msg '+k;d.textContent=t}
+  chat.appendChild(d);while(chat.children.length>6)chat.firstChild.remove()}
+function next(){if(i>=S.length){setTimeout(()=>{chat.innerHTML='';i=0;next()},4000);return}
   const [k,t]=S[i++];
-  if((k==='b'||k==='media'||k==='qr')&&!still){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);timer=setTimeout(()=>{ty.remove();add(k,t);timer=setTimeout(next,1500)},1100)}
-  else{add(k,t);timer=setTimeout(next,k==='c'?1200:1600)}}
-if(still){S.forEach(([k,t])=>add(k,t))}else next();
-// video demo
-const v=document.getElementById('vdemo'),p=document.getElementById('vplay'),du=document.getElementById('vdur');
-p.onclick=()=>{p.remove();du.remove();v.play().catch(()=>{})};
+  if(k!=='c'&&k!=='sys'&&!still){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);setTimeout(()=>{ty.remove();add(k,t);setTimeout(next,1500)},1000)}
+  else{add(k,t);setTimeout(next,k==='c'?1200:1600)}}
+if(still)S.forEach(([k,t])=>add(k,t));else next();
+const v=document.getElementById('vdemo'),p=document.getElementById('vplay');
+p.onclick=()=>{p.remove();v.play().catch(()=>{})};
 }
 </script>
 </body>
