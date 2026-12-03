@@ -62,6 +62,14 @@ h1 em{font-style:normal;color:var(--red2)}
 .msg.media .ph img{width:100%;height:104px;object-fit:contain}
 .msg.qr .ph{padding:6px}.msg.qr .ph img{height:auto}
 .msg.media .cap{padding:6px 7px 3px;font-size:12.5px;color:#d4d4d8}
+.msg.audio{width:68%}
+.vn{display:flex;align-items:center;gap:8px}
+.vn .pl{width:26px;height:26px;border-radius:50%;background:rgb(255 255 255/.18);display:grid;place-items:center;font-size:11px;flex:none}
+.vn .wv{flex:1;display:flex;align-items:center;gap:2px;height:20px}
+.vn .wv i{flex:1;background:rgb(255 255 255/.75);border-radius:2px;min-width:2px}
+.vn .du{font-size:11px;opacity:.8}
+.msg.audio .tr{margin-top:6px;padding-top:6px;border-top:1px solid rgb(255 255 255/.2);font-size:12.5px;opacity:0;animation:in .4s .9s forwards}
+.msg.audio .tr span{font-weight:700;opacity:.85}
 .msg.sys{align-self:center;background:rgb(206 1 14/.18);border:1px solid rgb(255 36 51/.5);color:#ffd2d5;font-size:12.5px;text-align:center}
 .typing{align-self:flex-start;background:#1d212b;border-radius:16px;padding:10px 14px;display:flex;gap:4px;opacity:0;animation:in .2s forwards}
 .typing i{width:6px;height:6px;border-radius:50%;background:#8b8f99;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -136,7 +144,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
     <p class="lead">Un asistente con IA responde tus chats, envía fotos y cobra con QR.</p>
     <div class="ctas">
       <a class="btn wa big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
-      <a class="btn ghost" href="#planes">Ver precios</a>
     </div>
     <p class="note">Te respondemos al instante · −25 % para los 5 primeros</p>
     <div class="chans">
@@ -229,17 +236,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
 {
 const WA='51967580181';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const S=[['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],['media','EZVIZ H6c · 2K · S/ 109'],['c','¿Me las dejas en S/ 95 si llevo 2?'],['b','Por 2 te las dejo en S/ 99 c/u. ¿Te las separo?'],['c','Ya, sepáramelas 🙌'],['b','¡Listo! ✅ Aquí tienes el QR para pagar con Yape:'],['qr','Total S/ 198.00'],['sys','🎯 Aviso al dueño: cliente listo para comprar']];
+const S=[['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],['media','EZVIZ H6c · 2K · S/ 109'],['audio','¿Me las dejas en S/ 95 si llevo 2?'],['b','Por 2 te las dejo en S/ 99 c/u. ¿Te las separo?'],['c','Ya, sepáramelas 🙌'],['b','¡Listo! ✅ Aquí tienes el QR para pagar con Yape:'],['qr','Total S/ 198.00'],['sys','🎯 Aviso al dueño: cliente listo para comprar']];
 const chat=document.getElementById('chat');let i=0;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function add(k,t){const d=document.createElement('div');
   if(k==='media'||k==='qr'){d.className='msg b media'+(k==='qr'?' qr':'');d.innerHTML='<div class="ph"><img src="img/'+(k==='qr'?'qr-pago.png':'producto-demo.webp')+'" alt=""></div><div class="cap"></div>';const c=d.querySelector('.cap');if(k==='qr')c.innerHTML='<b style="color:#c084fc">Yape</b> · ';c.appendChild(document.createTextNode(t))}
+  else if(k==='audio'){d.className='msg c audio';let w='';for(let n=0;n<22;n++)w+='<i style="height:'+(5+Math.round(Math.abs(Math.sin(n*1.7))*13))+'px"></i>';d.innerHTML='<div class="vn"><span class="pl">▶</span><span class="wv">'+w+'</span><span class="du">0:04</span></div><div class="tr"><span>📝 Transcrito:</span> </div>';d.querySelector('.tr').appendChild(document.createTextNode('«'+t+'»'))}
   else{d.className='msg '+k;d.textContent=t}
   chat.appendChild(d);while(chat.children.length>6)chat.firstChild.remove()}
 function next(){if(i>=S.length){setTimeout(()=>{chat.innerHTML='';i=0;next()},4000);return}
   const [k,t]=S[i++];
   if(k!=='c'&&k!=='sys'&&!still){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);setTimeout(()=>{ty.remove();add(k,t);setTimeout(next,1500)},1000)}
-  else{add(k,t);setTimeout(next,k==='c'?1200:1600)}}
+  else{add(k,t);setTimeout(next,k==='audio'?2300:k==='c'?1200:1600)}}
 if(still)S.forEach(([k,t])=>add(k,t));else next();
 const v=document.getElementById('vdemo'),p=document.getElementById('vplay');
 p.onclick=()=>{p.remove();v.play().catch(()=>{})};
