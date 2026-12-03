@@ -112,6 +112,23 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--red2);font-weight:800}
 .plan li.all{padding-left:0;color:var(--soft);font-size:14px}.plan li.all::before{content:none}
 .plan .btn{width:100%;font-size:15px;text-align:center}
+/* Marca por plan: Estándar plata · Pro rojo ATS · Premium oro */
+.plan.std{border-color:rgb(203 213 225/.22)}
+.plan.std h3{color:#cbd5e1}.plan.std li::before{color:#cbd5e1}
+.plan.std .btn{border-color:rgb(203 213 225/.35)}
+.plan.gold{border:2px solid transparent;background:linear-gradient(180deg,#1b1710,#111318) padding-box,linear-gradient(160deg,#f7e08a,#b8860b 45%,#fff1b8 70%,#8a6410) border-box;box-shadow:0 20px 60px rgb(212 175 55/.18)}
+.plan.gold .tag{background:linear-gradient(135deg,#f7e08a,#d4af37 50%,#b8860b);color:#2a1d00}
+.plan.gold h3{background:linear-gradient(90deg,#f7e08a,#d4af37,#fff1b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.gold .price{background:linear-gradient(180deg,#fff1b8,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.gold .price .from{-webkit-text-fill-color:var(--soft)}
+.plan.gold .pay{border-top-color:rgb(212 175 55/.3)}
+.plan.gold .mo{border-color:rgb(212 175 55/.3);background:rgb(212 175 55/.07)}
+.plan.gold li::before{color:#e8c252}
+.btn.goldbtn{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff1b8,#e8c252 30%,#d4af37 55%,#b8860b 85%,#e8c252);color:#2a1d00;font-weight:800;box-shadow:0 10px 30px rgb(212 175 55/.4),inset 0 1px 0 rgb(255 255 255/.6);animation:goldpulse 2.4s ease-in-out infinite}
+.btn.goldbtn span{position:relative;z-index:1}
+.btn.goldbtn::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.75),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes goldpulse{50%{box-shadow:0 12px 42px rgb(212 175 55/.65),inset 0 1px 0 rgb(255 255 255/.6)}}
 .incl{max-width:760px;margin:22px auto 0;text-align:center;color:var(--soft);font-size:14px}.incl b{color:var(--ink)}
 .final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
 .final p{color:var(--soft);margin:-12px 0 22px}
@@ -191,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
   <h2 class="center">¿Qué quieres que pase en tu negocio?</h2>
   <div class="founder"><b>🔥 Precio de lanzamiento para los primeros 5 negocios</b><span>Tu mensualidad no sube durante 12 meses</span></div>
   <div class="plans">
-    <article class="plan">
+    <article class="plan std">
       <h3>Estándar</h3>
       <p class="goal">Tu WhatsApp responde solo</p>
       <p class="for">Para ti si pierdes ventas por no contestar a tiempo.</p>
@@ -219,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
       </ul>
       <a class="btn wa" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Quiero vender en todas mis redes</a>
     </article>
-    <article class="plan">
+    <article class="plan gold"><span class="tag">👑 Máximo nivel</span>
       <h3>Premium</h3>
       <p class="goal">Tu equipo vende más, con todo bajo control</p>
       <p class="for">Para ti si tienes un equipo y quieres seguir cada venta.</p>
@@ -233,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
         <li>Tu equipo entra a la conversación cuando hace falta, y el cliente sigue atendido sin cortes.</li>
         <li>Sabes a quién volver a escribir, para que ninguna venta se enfríe.</li>
       </ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo.">Quiero el plan Premium</a>
+      <a class="btn goldbtn" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><span>👑 Quiero el plan Premium</span></a>
     </article>
   </div>
   <p class="incl"><b>La mensualidad incluye:</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.</p>
