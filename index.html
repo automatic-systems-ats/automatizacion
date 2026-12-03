@@ -113,9 +113,11 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .plan li.all{padding-left:0;color:var(--soft);font-size:14px}.plan li.all::before{content:none}
 .plan .btn{width:100%;font-size:15px;text-align:center}
 /* Marca por plan: Estándar plata · Pro rojo ATS · Premium oro */
-.plan.std{border-color:rgb(203 213 225/.22)}
-.plan.std h3{color:#cbd5e1}.plan.std li::before{color:#cbd5e1}
-.plan.std .btn{border-color:rgb(203 213 225/.35)}
+.plan.std{border:2px solid transparent;background:linear-gradient(180deg,#0f1729,#111318) padding-box,linear-gradient(160deg,#60a5fa,#1d4ed8 50%,#93c5fd 75%,#1e40af) border-box;box-shadow:0 20px 60px rgb(37 99 235/.16)}
+.plan.std h3{color:#60a5fa}.plan.std li::before{color:#60a5fa}
+.plan.std .pay{border-top-color:rgb(96 165 250/.3)}
+.plan.std .mo{border-color:rgb(96 165 250/.3);background:rgb(59 130 246/.08)}
+.btn.bluebtn{background:linear-gradient(135deg,#60a5fa,#2563eb 60%,#1d4ed8);color:#fff;font-weight:700;box-shadow:0 10px 30px rgb(37 99 235/.35),inset 0 1px 0 rgb(255 255 255/.35)}
 .plan.gold{border:2px solid transparent;background:linear-gradient(180deg,#1b1710,#111318) padding-box,linear-gradient(160deg,#f7e08a,#b8860b 45%,#fff1b8 70%,#8a6410) border-box;box-shadow:0 20px 60px rgb(212 175 55/.18)}
 .plan.gold .tag{background:linear-gradient(135deg,#f7e08a,#d4af37 50%,#b8860b);color:#2a1d00}
 .plan.gold h3{background:linear-gradient(90deg,#f7e08a,#d4af37,#fff1b8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -219,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
         <li>Tus clientes ven fotos, videos y precios al instante, sin que tú busques nada.</li>
         <li>Cuando alguien quiere hablar contigo, te avisa al celular.</li>
       </ul>
-      <a class="btn ghost" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar).">Quiero que mi WhatsApp responda solo</a>
+      <a class="btn bluebtn" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar).">Quiero que mi WhatsApp responda solo</a>
     </article>
     <article class="plan hot"><span class="tag">Recomendado</span>
       <h3>Pro</h3>
@@ -231,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
         <li class="all">Todo lo del Estándar, y además:</li>
         <li>Atiende WhatsApp, Instagram y Facebook a la vez: no se pierde ningún mensaje.</li>
         <li><b>Regatea por ti</b> dentro de los descuentos que tú decides, y cierra la venta sin rebajar de más.</li>
-        <li>Toma el pedido y lo deja anotado: se acabaron los cuadernos y los pedidos olvidados.</li>
+        <li>Toma el pedido, envía tu QR de Yape y lo deja anotado: se acabaron los cuadernos y los pedidos olvidados.</li>
         <li>Te avisa cuando un cliente está listo para pagar.</li>
       </ul>
       <a class="btn wa" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Quiero vender en todas mis redes</a>
@@ -253,7 +255,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
       <a class="btn goldbtn" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><span>👑 Quiero el plan Premium</span></a>
     </article>
   </div>
-  <p class="incl"><b>La mensualidad incluye:</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.</p>
+  <p class="incl"><b>La mensualidad incluye:</b> tu asistente funcionando todos los días, soporte por WhatsApp, cambios de productos, precios y respuestas cuando los necesites, sin costo extra de WhatsApp por responder a tus clientes. Los mensajes que envíes por tu cuenta después de 24 horas los cobra Meta aparte, según su tarifa.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -270,6 +272,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);f
     <details><summary>¿Se nota que es un robot?</summary><p>No. Responde de forma cercana y natural, como una persona de tu equipo.</p></details>
     <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros lo instalamos y lo dejamos funcionando.</p></details>
     <details><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente lo pasa a un asesor de tu equipo.</p></details>
+    <details><summary>¿Tengo que darles mis contraseñas?</summary><p>No. Nunca te pedimos contraseñas: tú nos das acceso desde tu cuenta de Meta Business y lo puedes quitar cuando quieras.</p></details>
+    <details><summary>¿WhatsApp me cobra aparte?</summary><p>Responder a tus clientes está incluido en tu mensualidad. Solo si tú envías mensajes por tu cuenta después de 24 horas (por ejemplo, campañas), Meta los cobra directamente.</p></details>
   </div>
 </div></section>
 </main>
