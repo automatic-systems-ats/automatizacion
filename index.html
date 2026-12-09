@@ -122,6 +122,10 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .incl{max-width:760px;margin:26px auto 0;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--soft);font-size:15px}
 .incl b{color:var(--ink)}
 .incl ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.auto{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:760px;margin:16px auto 0;padding:18px 22px;border-radius:18px;border:1px dashed rgb(255 36 51/.55);background:rgb(206 1 14/.08);text-decoration:none;transition:border-color .2s,background-color .2s}
+.auto:hover{border-style:solid;background:rgb(206 1 14/.14)}
+.auto b{display:block;font-size:17px}.auto span{color:#d4d4d8;font-size:14.5px}
+.auto .go{flex:none;padding:10px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:15px}
 .final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
 .final p{color:var(--soft);margin:-12px 0 22px}
 .faq{display:grid;gap:10px;max-width:760px;margin:0 auto}
@@ -250,6 +254,7 @@ footer .legal{color:var(--ink);margin-bottom:6px}
       <li>Los mensajes que envíes por tu cuenta después de 24 horas los cobra Meta aparte, según su tarifa.</li>
     </ul>
   </div>
+  <a class="auto" href="registro/"><span><b>¿Negocio pequeño? Actívalo tú mismo desde S/ 99 al mes</b>Solo WhatsApp y sin costo de instalación. Te registras en 2 minutos y subes tu catálogo.</span><span class="go">Registrarme →</span></a>
 </div></section>
 
 <section><div class="wrap">
