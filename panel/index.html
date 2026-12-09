@@ -42,6 +42,24 @@ h2{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
 .wa p{margin:2px 0 0;color:#c4c4cc;font-size:14px}
 .wa.ok{border-color:var(--line);background:var(--card)}
 .wa .btn{white-space:nowrap}
+.wa-info{display:none;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.wa-info.on{display:grid}
+.wa-info div{padding:10px 12px;border-radius:12px;background:#0d0f14;border:1px solid var(--line)}
+.wa-info span{display:block;font-size:12px;color:var(--soft)}
+.wa-info b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media (max-width:680px){.wa-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpl{display:grid;gap:8px}
+.tpl-item{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0d0f14}
+.tpl-item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tpl-item .nm{font-weight:600;font-size:14.5px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--soft)}
+.chip.APPROVED{border-color:rgb(74 222 128/.5);color:#bbf7d0}
+.chip.PENDING,.chip.IN_APPEAL{border-color:rgb(251 191 36/.5);color:#fde68a}
+.chip.REJECTED,.chip.DISABLED,.chip.PAUSED{border-color:rgb(255 36 51/.5);color:#ffb3b9}
+.tpl-item p{margin:0;color:#d4d4d8;font-size:14px;white-space:pre-wrap}
+.tpl-item small{display:block;margin-top:6px;color:#ffb3b9}
+.nueva{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+select{width:100%;font:15px Rubik,sans-serif;color:var(--ink);background:#0b0d12;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
 .link{appearance:none;border:0;background:none;padding:0;margin-top:6px;color:#9be7b5;font:500 13.5px Rubik,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .link:hover{color:#fff}
 @media (max-width:680px){.wa{grid-template-columns:auto minmax(0,1fr)}.wa .btn{grid-column:1/-1;width:100%}}
@@ -143,12 +161,19 @@ textarea{min-height:90px;resize:vertical}
       <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 01-1.5-.6 11.9 11.9 0 01-4.6-4 5.2 5.2 0 01-1.1-2.8 3 3 0 01.9-2.2 1 1 0 01.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a9 9 0 001.6 2 8 8 0 002.4 1.5c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 01-.1 1.3z"/></svg></div>
       <div><b id="wa-t">Conecta el WhatsApp de tu negocio</b><p id="wa-p">Si usas la app WhatsApp Business, la sigues usando igual: solo escaneas un código QR. Ten a la mano tu cuenta de Facebook y tu celular.</p><button class="link" id="conectar-api" type="button">Mi número no tiene WhatsApp (chip nuevo o fijo)</button></div>
       <button class="btn wa-btn" id="conectar" type="button" style="background:var(--wa);color:#05310f">Conectar mi WhatsApp</button>
+      <div class="wa-info" id="wa-info">
+        <div><span>Número</span><b id="wi-num">—</b></div>
+        <div><span>Nombre en WhatsApp</span><b id="wi-nom">—</b></div>
+        <div><span>Calidad</span><b id="wi-cal">—</b></div>
+        <div><span>Conexión</span><b id="wi-con">—</b></div>
+      </div>
     </div>
 
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="catalogo">Catálogo <span class="n" id="n-prod">0</span></button>
       <button role="tab" aria-selected="false" data-tab="negocio">Mi negocio</button>
       <button role="tab" aria-selected="false" data-tab="preguntas">Preguntas frecuentes</button>
+      <button role="tab" aria-selected="false" data-tab="plantillas" id="tab-btn-plantillas" hidden>Plantillas</button>
     </div>
 
     <section id="tab-catalogo" role="tabpanel">
@@ -184,6 +209,23 @@ textarea{min-height:90px;resize:vertical}
         </div>
         <div class="f"><label for="envios">Envíos y delivery</label><textarea id="envios" data-campo="envios" maxlength="400" placeholder="Ej.: Delivery en Trujillo S/ 8. Envíos a provincia por Shalom, el cliente paga al recoger."></textarea><span class="hint">Si pones costos, escríbelos con S/ (ej.: S/ 8). El asistente solo usará esos montos.</span></div>
         <div class="f"><label for="pagos">Formas de pago</label><input id="pagos" data-campo="pagos" type="text" maxlength="200" placeholder="Ej.: Yape, Plin y transferencia BCP"></div>
+      </div>
+    </section>
+
+    <section id="tab-plantillas" role="tabpanel" hidden>
+      <div class="card">
+        <div class="head"><h2>Plantillas de mensaje</h2><button class="btn ghost" id="tpl-recargar" type="button">Actualizar</button></div>
+        <p class="hint" style="margin:-4px 0 12px">Son los mensajes que tu negocio puede enviar <b>primero</b> a un cliente (por ejemplo, avisarle que su pedido está listo). WhatsApp revisa cada plantilla antes de que se pueda usar.</p>
+        <div class="tpl" id="tpl-lista"><p class="hint">Cargando…</p></div>
+        <div class="nueva">
+          <h2 style="font-size:17px;margin-bottom:10px">Crear una plantilla</h2>
+          <div class="row">
+            <div class="f"><label for="tpl-nombre">Nombre (solo para ti)</label><input id="tpl-nombre" type="text" maxlength="60" placeholder="Ej.: pedido listo"></div>
+            <div class="f"><label for="tpl-cat">Tipo</label><select id="tpl-cat"><option value="UTILITY">Aviso (pedido, cita, pago)</option><option value="MARKETING">Promoción (ofertas, novedades)</option></select></div>
+          </div>
+          <div class="f"><label for="tpl-texto">Mensaje</label><textarea id="tpl-texto" maxlength="1000" placeholder="Ej.: Hola {nombre}, tu pedido ya está listo para recoger en nuestra tienda. ¡Te esperamos!"></textarea><span class="hint">Escribe {nombre} donde quieras poner el nombre del cliente.</span></div>
+          <button class="btn main" id="tpl-crear" type="button">Enviar a revisión de WhatsApp</button>
+        </div>
       </div>
     </section>
 
@@ -313,8 +355,54 @@ document.querySelectorAll('[data-campo]').forEach(el => el.addEventListener('inp
 // --- Pestañas ---
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['catalogo', 'negocio', 'preguntas'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
+  ['catalogo', 'negocio', 'preguntas', 'plantillas'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
+  if (b.dataset.tab === 'plantillas' && !plantillasCargadas) cargarPlantillas();
 }));
+
+// --- Datos del número y plantillas (se leen en vivo desde WhatsApp) ---
+const API_PANEL_WA = 'https://n8n-production-a754f6e1.up.railway.app/webhook/ats-panel-whatsapp';
+let plantillasCargadas = false;
+async function apiWA(body) {
+  const r = await fetch(API_PANEL_WA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, token }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo conectar con WhatsApp. Intenta otra vez.');
+  return j;
+}
+async function cargarInfoWA() {
+  try {
+    const j = await apiWA({ accion: 'whatsapp' });
+    $('wi-num').textContent = j.numero; $('wi-nom').textContent = j.nombre || '—';
+    $('wi-cal').textContent = j.calidad; $('wi-con').textContent = /nube/i.test(j.conexion || '') ? 'Activa ✓' : (j.verificado ? 'Verificado' : '—');
+    $('wa-info').classList.add('on');
+  } catch (_) { $('wa-info').classList.remove('on'); }
+}
+async function cargarPlantillas() {
+  const l = $('tpl-lista'); l.innerHTML = '<p class="hint">Cargando…</p>';
+  try {
+    const j = await apiWA({ accion: 'plantillas' }); plantillasCargadas = true;
+    if (!j.plantillas.length) { l.innerHTML = '<p class="hint">Aún no tienes plantillas. Crea la primera aquí abajo.</p>'; return; }
+    l.replaceChildren(...j.plantillas.map(p => {
+      const d = document.createElement('div'); d.className = 'tpl-item';
+      d.innerHTML = '<div class="top"><span class="nm"></span><span class="chip"></span><span class="chip"></span></div><p></p>';
+      d.querySelector('.nm').textContent = p.nombre;
+      const [c1, c2] = d.querySelectorAll('.chip'); c1.textContent = p.estado; c1.classList.add(p.estado_codigo); c2.textContent = p.categoria + ' · ' + p.idioma;
+      d.querySelector('p').textContent = String(p.texto || '').replace(/\{\{1\}\}/g, '{nombre}');
+      if (p.motivo) { const m = document.createElement('small'); m.textContent = 'Motivo: ' + p.motivo; d.appendChild(m); }
+      return d;
+    }));
+  } catch (x) { l.innerHTML = ''; const p = document.createElement('p'); p.className = 'hint'; p.textContent = x.message; l.appendChild(p); }
+}
+$('tpl-recargar').addEventListener('click', cargarPlantillas);
+$('tpl-crear').addEventListener('click', async () => {
+  const b = $('tpl-crear'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const j = await apiWA({ accion: 'crear_plantilla', nombre: $('tpl-nombre').value, categoria: $('tpl-cat').value, texto: $('tpl-texto').value });
+    toast('Plantilla enviada · ' + (j.estado || 'En revisión'));
+    $('tpl-nombre').value = ''; $('tpl-texto').value = '';
+    cargarPlantillas();
+  } catch (x) { toast(x.message, true); }
+  finally { b.disabled = false; b.textContent = 'Enviar a revisión de WhatsApp'; }
+});
 
 // --- Estado ---
 function mostrar(n) {
@@ -337,7 +425,8 @@ function mostrar(n) {
   if (conectado) $('wa-p').textContent = 'Tu asistente atenderá en ' + n.wa_numero + '.';
   $('conectar').hidden = conectado;
   $('conectar-api').hidden = conectado;
-  if (!conectado) cargarFB();
+  $('tab-btn-plantillas').hidden = !conectado;
+  if (conectado) cargarInfoWA(); else cargarFB();
   const lim = Number(n.limite_respuestas) || 1, us = Number(n.usadas) || 0;
   $('uso-barra').style.width = Math.min(100, us / lim * 100) + '%';
   $('uso-t').textContent = us.toLocaleString('es-PE') + ' de ' + lim.toLocaleString('es-PE') + ' respuestas este mes';
