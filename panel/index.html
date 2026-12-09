@@ -78,10 +78,10 @@ select{width:100%;font:15px Rubik,sans-serif;color:var(--ink);background:#0b0d12
 .btn[disabled]{opacity:.55;cursor:progress}
 .btn svg{width:18px;height:18px;flex:none}
 .list{display:grid;gap:8px}
-.item{display:grid;grid-template-columns:minmax(0,2fr) 120px minmax(0,2fr) 40px 36px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:#0d0f14;animation:in .25s var(--ease)}
+.item{display:grid;grid-template-columns:52px minmax(0,2fr) 120px minmax(0,2fr) 40px 36px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:#0d0f14;animation:in .25s var(--ease)}
 .item.off{opacity:.55}
 @keyframes in{from{opacity:0;transform:translateY(4px)}}
-.cols{display:grid;grid-template-columns:minmax(0,2fr) 120px minmax(0,2fr) 40px 36px;gap:8px;padding:0 9px 4px;color:var(--soft);font-size:12.5px}
+.cols{display:grid;grid-template-columns:52px minmax(0,2fr) 120px minmax(0,2fr) 40px 36px;gap:8px;padding:0 9px 4px;color:var(--soft);font-size:12.5px}
 input[type=text],input[type=number],input[type=email],textarea{width:100%;font:15px Rubik,sans-serif;color:var(--ink);background:#0b0d12;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
 input:focus,textarea:focus{outline:none;border-color:#ff6b74}
 input::placeholder,textarea::placeholder{color:#5f636e}
@@ -95,6 +95,16 @@ textarea{min-height:90px;resize:vertical}
 .del{appearance:none;border:0;background:none;color:var(--soft);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
 .del:hover{background:rgb(206 1 14/.15);color:#ffb3b9}
 .del svg{width:18px;height:18px}
+.foto{position:relative;width:52px;height:52px}
+.foto button.pick{appearance:none;width:52px;height:52px;border-radius:10px;border:1px dashed var(--line2);background:#0b0d12 center/cover no-repeat;color:var(--soft);cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .15s}
+.foto button.pick:hover{border-color:#ff6b74;color:#fff}
+.foto button.pick svg{width:20px;height:20px}
+.foto.con button.pick{border-style:solid;border-color:var(--line2)}
+.foto.con button.pick svg{display:none}
+.foto.sub button.pick{opacity:.5;cursor:progress}
+.foto .x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);background:#1a1d24;color:#fff;font-size:13px;line-height:1;cursor:pointer;display:none;place-items:center;padding:0}
+.foto.con .x{display:grid}
+.foto .x:hover{background:var(--red)}
 .empty{text-align:center;padding:28px 12px;color:var(--soft)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 .add{width:100%;margin-top:10px;border:1px dashed var(--line2);background:none;color:#d4d4d8;font:500 15px Rubik,sans-serif;border-radius:14px;min-height:48px;cursor:pointer}
@@ -121,9 +131,9 @@ textarea{min-height:90px;resize:vertical}
 :focus-visible{outline:2px solid #ff6b74;outline-offset:2px}
 @media (max-width:680px){
   .cols{display:none}
-  .item{grid-template-columns:minmax(0,1fr) 110px;grid-template-areas:"p r" "d d" "s x"}
+  .item{grid-template-columns:52px minmax(0,1fr) 110px;grid-template-areas:"f p r" "d d d" "s s x"}
   .sw span{display:inline}
-  .item .c-p{grid-area:p}.item .c-r{grid-area:r}.item .c-d{grid-area:d}.item .c-s{grid-area:s}.item .del{grid-area:x;justify-self:end}
+  .item .foto{grid-area:f}.item .c-p{grid-area:p}.item .c-r{grid-area:r}.item .c-d{grid-area:d}.item .c-s{grid-area:s}.item .del{grid-area:x;justify-self:end}
   .row{grid-template-columns:1fr}
   .savebar .btn{flex:none}
 }
@@ -184,14 +194,15 @@ textarea{min-height:90px;resize:vertical}
             <button class="btn ghost" id="importar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>Importar Excel</button>
             <button class="btn ghost" id="plantilla" type="button">Descargar plantilla</button>
             <input type="file" id="archivo" accept=".xlsx,.xls,.csv" hidden>
+            <input type="file" id="foto-archivo" accept="image/*" hidden>
           </div>
         </div>
         <div class="imp" id="imp"><p id="imp-t"></p><div class="tools"><button class="btn main" id="imp-reemplazar" type="button">Reemplazar mi catálogo</button><button class="btn ghost" id="imp-agregar" type="button">Agregar al final</button><button class="btn ghost" id="imp-cancelar" type="button">Cancelar</button></div></div>
-        <div class="cols" aria-hidden="true"><span>Producto</span><span>Precio</span><span>Descripción (talla, color, detalle)</span><span>Activo</span><span></span></div>
+        <div class="cols" aria-hidden="true"><span>Foto</span><span>Producto</span><span>Precio</span><span>Descripción (talla, color, detalle)</span><span>Activo</span><span></span></div>
         <div class="list" id="lista"></div>
         <div class="empty" id="vacio" hidden><b>Aún no tienes productos</b>Agrégalos uno por uno o importa tu Excel. Sin catálogo, el asistente no da precios.</div>
         <button class="add" id="agregar" type="button">+ Agregar producto</button>
-        <p class="hint" style="margin:10px 2px 0">El asistente solo ofrece lo que está aquí y con estos precios. Si un producto no tiene precio, dirá que un asesor lo confirma. Máximo 300 productos.</p>
+        <p class="hint" style="margin:10px 2px 0">Toca el cuadrito de la izquierda para agregar la foto de cada producto. El asistente solo ofrece lo que está aquí y con estos precios. Si un producto no tiene precio, dirá que un asesor lo confirma. Máximo 300 productos.</p>
       </div>
     </section>
 
@@ -270,8 +281,53 @@ function fila(p, i) {
   const [ip, ir, id] = d.querySelectorAll('input[type=text],input[type=number]');
   ip.value = p.producto || ''; ir.value = Number(p.precio) > 0 ? Number(p.precio) : ''; id.value = p.descripcion || '';
   const sw = d.querySelector('.sw input'); sw.checked = p.disponible !== false;
+  d.prepend(cajaFoto(p));
   return d;
 }
+function cajaFoto(p) {
+  const f = document.createElement('div'); f.className = 'foto' + (p.foto ? ' con' : '');
+  f.innerHTML = '<button class="pick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="x" type="button" aria-label="Quitar foto">×</button>';
+  const b = f.querySelector('.pick');
+  b.setAttribute('aria-label', p.foto ? 'Cambiar foto' : 'Agregar foto');
+  b.title = p.foto ? 'Cambiar foto' : 'Agregar foto';
+  if (p.foto) b.style.backgroundImage = 'url("' + p.foto + '")';
+  return f;
+}
+// --- Fotos de productos ---
+const API_FOTO = 'https://n8n-production-a754f6e1.up.railway.app/webhook/ats-foto-subir';
+let fotoDe = -1;
+function achicar(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.85, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 600000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+      ok(out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('No pudimos leer esa imagen. Prueba con una foto JPG o PNG.')); };
+    img.src = url;
+  });
+}
+$('foto-archivo').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = ''; const i = fotoDe; fotoDe = -1;
+  if (!file || !catalogo[i]) return;
+  if (!/^image\//.test(file.type)) return toast('Elige una imagen (JPG o PNG).', true);
+  const caja = $('lista').children[i] && $('lista').children[i].querySelector('.foto');
+  caja && caja.classList.add('sub');
+  try {
+    const imagen = await achicar(file);
+    const r = await fetch(API_FOTO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, imagen }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo subir la foto. Intenta otra vez.');
+    catalogo[i].foto = j.url;
+    if (caja) caja.replaceWith(cajaFoto(catalogo[i]));
+    marcar(); toast('Foto lista. No olvides guardar.');
+  } catch (x) { caja && caja.classList.remove('sub'); toast(x.message, true); }
+});
 function pintar() {
   const l = $('lista'); l.replaceChildren(...catalogo.map(fila));
   $('vacio').hidden = catalogo.length > 0;
@@ -289,6 +345,10 @@ $('lista').addEventListener('input', e => {
   marcar();
 });
 $('lista').addEventListener('click', e => {
+  const pk = e.target.closest('.pick');
+  if (pk) { if (pk.closest('.foto').classList.contains('sub')) return; fotoDe = +pk.closest('.item').dataset.i; $('foto-archivo').click(); return; }
+  const qx = e.target.closest('.foto .x');
+  if (qx) { const i = +qx.closest('.item').dataset.i; delete catalogo[i].foto; qx.closest('.foto').replaceWith(cajaFoto(catalogo[i])); marcar(); return; }
   const b = e.target.closest('.del'); if (!b) return;
   const i = +b.closest('.item').dataset.i; const p = catalogo[i];
   if (p.producto && !confirm('¿Quitar «' + p.producto + '» de tu catálogo?')) return;
