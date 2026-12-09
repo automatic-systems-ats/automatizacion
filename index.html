@@ -105,6 +105,8 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .plan .price{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .plan .mo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border-radius:14px;background:rgb(255 255 255/.04);border:1px solid var(--line);color:var(--soft);font-size:14px}
 .plan .price .from{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+.plan .split{display:block;margin-top:6px;color:#d4d4d8;font-size:13.5px}
+.plan .mo .since{display:block;font-size:12px;color:var(--soft)}
 .plan .quota{margin:-8px 0 16px;font-size:14px;color:var(--soft)}.plan .quota b{color:var(--ink)}
 .plan .fine{margin:-8px 0 16px;color:var(--soft);font-size:13px}
 .plan .mo b{font-size:20px;color:#fff}.plan .mo small{font-size:13px;font-weight:500;color:var(--soft)}
@@ -126,6 +128,12 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:
 .auto:hover{border-style:solid;background:rgb(206 1 14/.14)}
 .auto b{display:block;font-size:17px}.auto span{color:#d4d4d8;font-size:14.5px}
 .auto .go{flex:none;padding:10px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:15px}
+.how{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.how .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgb(206 1 14/.15);border:1px solid rgb(255 36 51/.55);color:#ffd2d5;font-weight:800;margin-bottom:14px}
+.how h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.how p{margin:0;color:#c4c4cc;font-size:15px}
+.how .chip{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgb(255 255 255/.05);border:1px solid var(--line);color:#e4e4e7;font-size:13px;font-weight:500}
 .final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
 .final p{color:var(--soft);margin:-12px 0 22px}
 .faq{display:grid;gap:10px;max-width:760px;margin:0 auto}
@@ -141,7 +149,7 @@ footer .legal{color:var(--ink);margin-bottom:6px}
 .float svg{width:34px;height:34px}
 @media(max-width:860px){
   .hgrid{grid-template-columns:1fr}
-  .plans{grid-template-columns:1fr}.plan.hot{order:-1}
+  .plans,.how{grid-template-columns:1fr}.plan.hot{order:-1}
   .bar .cta{display:none}
   .sticky{display:block}.float{display:none}
   .ctas .btn{flex:1 1 100%}
@@ -166,7 +174,7 @@ footer .legal{color:var(--ink);margin-bottom:6px}
     <div class="ctas">
       <a class="btn wa big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
     </div>
-    <p class="note">Te respondemos al instante · Precio de lanzamiento para los 5 primeros</p>
+    <p class="note">Pagas la mitad al empezar y la otra mitad cuando ya funciona · Precio de lanzamiento para los 5 primeros</p>
     <ol class="steps" id="steps" aria-label="Lo que hace por ti">
       <li><b>Responde como una persona</b>24/7, sin sonar a robot</li>
       <li><b>Envía fotos y catálogo</b>Tus productos al instante</li>
@@ -195,6 +203,15 @@ footer .legal{color:var(--ink);margin-bottom:6px}
   <div class="after"><a class="btn wa" href="#" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
 </div></section>
 
+<section id="como"><div class="wrap">
+  <h2 class="center">Así de simple empiezas</h2>
+  <ol class="how">
+    <li><span class="n">1</span><h3>Nos escribes</h3><p>Te mostramos el asistente funcionando y vemos juntos qué plan le conviene a tu negocio.</p></li>
+    <li><span class="n">2</span><h3>Lo armamos con tus productos</h3><p>Nos pasas tus productos, fotos y precios. Nosotros lo configuramos y lo probamos por ti.</p><span class="chip">Pagas la mitad</span></li>
+    <li><span class="n">3</span><h3>Lo recibes funcionando</h3><p>Lo ves atender a tus clientes. Recién ahí pagas la otra mitad y empieza tu mensualidad.</p><span class="chip">Pagas la otra mitad</span></li>
+  </ol>
+</div></section>
+
 <section id="planes"><div class="wrap">
   <h2 class="center">¿Qué quieres que pase en tu negocio?</h2>
   <div class="founder"><b>Precio de lanzamiento para los primeros 5 negocios</b><span>Tu mensualidad no sube durante 12 meses</span></div>
@@ -203,8 +220,8 @@ footer .legal{color:var(--ink);margin-bottom:6px}
       <p class="tier">Estándar</p>
       <h3 class="goal">Tu WhatsApp responde solo</h3>
       <p class="for">Para ti si pierdes ventas por no contestar a tiempo.</p>
-      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price">S/ 490</div></div>
-      <div class="mo"><span>Mensualidad</span><b>S/ 249<small>/mes</small></b></div>
+      <div class="pay"><span class="lbl">Implementación</span><div class="price">S/ 490</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
+      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b>S/ 249<small>/mes</small></b></div>
       <p class="quota">Incluye hasta <b>3,000 respuestas</b> al mes</p>
       <ul>
         <li>Ningún cliente se queda sin respuesta, ni de noche ni el domingo.</li>
@@ -217,8 +234,8 @@ footer .legal{color:var(--ink);margin-bottom:6px}
       <p class="tier">Pro</p>
       <h3 class="goal">Vende en todas tus redes y deja de anotar pedidos</h3>
       <p class="for">Para ti si te escriben por WhatsApp, Instagram y Facebook.</p>
-      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price">S/ 990</div></div>
-      <div class="mo"><span>Mensualidad</span><b>S/ 449<small>/mes</small></b></div>
+      <div class="pay"><span class="lbl">Implementación</span><div class="price">S/ 990</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
+      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b>S/ 449<small>/mes</small></b></div>
       <p class="quota">Incluye hasta <b>6,000 respuestas</b> al mes</p>
       <ul>
         <li class="all">Todo lo del Estándar, y además:</li>
@@ -233,21 +250,23 @@ footer .legal{color:var(--ink);margin-bottom:6px}
       <p class="tier">Premium</p>
       <h3 class="goal">Tu equipo vende más, con todo bajo control</h3>
       <p class="for">Para ti si tienes un equipo y quieres seguir cada venta.</p>
-      <div class="pay"><span class="lbl">Implementación · pago único</span><div class="price"><small class="from">Desde</small> S/ 1,790</div></div>
-      <div class="mo"><span>Mensualidad</span><b><small class="from">desde</small> S/ 749<small>/mes</small></b></div>
+      <div class="pay"><span class="lbl">Implementación</span><div class="price"><small class="from">Desde</small> S/ 1,790</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
+      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b><small class="from">desde</small> S/ 749<small>/mes</small></b></div>
       <p class="quota">Incluye hasta <b>12,000 respuestas</b> al mes</p>
       <p class="fine">El precio final depende del tamaño de tu equipo; te lo confirmamos antes de empezar.</p>
       <ul>
         <li class="all">Todo lo del Pro, y además:</li>
-        <li><b>La IA más avanzada, de OpenAI y Anthropic:</b> entiende audios, preguntas difíciles y regateos complicados sin inventar precios.</li>
-        <li>Ves a todos tus clientes y tus ventas en un solo panel.</li>
+        <li><b>Tu propio sistema de ventas:</b> los chats de WhatsApp, Instagram y Facebook en un solo lugar, y cada venta queda registrada.</li>
+        <li>Resumen del mes con gráficos, y reportes en <b>PDF o Excel</b> con un solo botón.</li>
+        <li>Lo revisas desde tu <b>celular</b> o tu computadora, estés donde estés.</li>
+        <li><b>Nuestra IA más avanzada:</b> entiende audios, preguntas difíciles y regateos complicados.</li>
         <li>Tu equipo entra a la conversación cuando hace falta, y el cliente sigue atendido sin cortes.</li>
         <li>Sabes a quién volver a escribir, para que ninguna venta se enfríe.</li>
       </ul>
       <a class="btn line" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><svg><use href="#wa"/></svg>Quiero el plan Premium</a>
     </article>
   </div>
-  <div class="incl"><b>La mensualidad incluye</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.
+  <div class="incl"><b>La mensualidad empieza recién cuando recibes tu asistente listo, e incluye</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.
     <ul>
       <li>Responder a tus clientes no tiene costo extra de WhatsApp.</li>
       <li>Si un mes necesitas más respuestas, puedes sumar un paquete adicional.</li>
@@ -261,6 +280,7 @@ footer .legal{color:var(--ink);margin-bottom:6px}
   <h2 class="center">Preguntas rápidas</h2>
   <div class="faq">
     <details><summary>¿Se nota que es un robot?</summary><p>No. Responde de forma cercana y natural, como una persona de tu equipo.</p></details>
+    <details><summary>¿Tengo que pagar todo por adelantado?</summary><p>No. Pagas la mitad de la implementación al empezar y la otra mitad cuando te entregamos tu asistente funcionando. La mensualidad empieza recién desde la entrega.</p></details>
     <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros lo instalamos y lo dejamos funcionando.</p></details>
     <details><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente lo pasa a un asesor de tu equipo.</p></details>
     <details><summary>¿Tengo que darles mis contraseñas?</summary><p>No. Nunca te pedimos contraseñas: tú nos das acceso desde tu cuenta de Meta Business y lo puedes quitar cuando quieras.</p></details>
