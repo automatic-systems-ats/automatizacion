@@ -8,55 +8,113 @@
 <meta name="theme-color" content="#ce010e">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
+<link rel="canonical" href="https://agente.automaticsystemsats.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Automatic Systems (ATS)">
+<meta property="og:locale" content="es_PE">
 <meta property="og:title" content="ATS · Tu negocio vende solo, las 24 horas">
 <meta property="og:description" content="Asistente con IA para WhatsApp, Instagram y Facebook. Responde, envía fotos y cobra con QR.">
-<meta property="og:image" content="https://agente.automaticsystemsats.com/img/og.jpg">
+<meta property="og:image" content="https://agente.automaticsystemsats.com/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tu negocio vende solo, las 24 horas. IA para WhatsApp, Instagram y Facebook.">
 <meta property="og:url" content="https://agente.automaticsystemsats.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Automatic Systems (ATS)","legalName":"Automatic Systems S.R.L.","taxID":"20481708894","url":"https://agente.automaticsystemsats.com/","logo":"https://agente.automaticsystemsats.com/img/logo.png","image":"https://agente.automaticsystemsats.com/img/og.jpg","description":"Asistentes con IA para WhatsApp, Instagram y Facebook que responden, envían fotos y cobran con QR.","telephone":"+51 967 580 181","email":"contacto@automaticsystemsats.com","areaServed":"PE","address":{"@type":"PostalAddress","streetAddress":"Mz. M3 Lote 24, Urb. Covicorti","addressLocality":"Trujillo","addressRegion":"La Libertad","addressCountry":"PE"}}
+</script>
+<script>
+/* Siempre en https (si alguien escribe http://) · tema guardado antes de pintar */
+(function(){var l=location,r=document.documentElement;
+if(l.protocol==='http:'&&!/^(localhost|127\.|\[::1\])/.test(l.hostname)){l.replace('https://'+l.host+l.pathname+l.search+l.hash);return}
+var t=null;try{t=localStorage.getItem('ats-web-tema')}catch(e){}
+r.dataset.theme=t==='light'?'light':'dark';})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080b;--card:#111318;--card2:#161922;--line:#23262f;--ink:#f4f4f5;--soft:#a1a1aa;--red:#ce010e;--red2:#ff2433;--wa:#25d366}
+/* ============ Sistema visual ATS (Fase 1) ============
+   Marca: rojo #CE010E como único color de acción. Verde WhatsApp solo en íconos.
+   Tipografía: Inter Tight en títulos + Inter en texto. */
+:root{
+  --red:#ce010e;--red-hi:#ff2d3a;--wa:#25d366;
+  --f-tit:"Inter Tight",Inter,system-ui,sans-serif;--tit-w:600;--tit-ls:-.035em;
+  --f-txt:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --bg:#050506;--bg2:#0b0b0e;--surf:rgb(255 255 255/.045);--surf2:rgb(255 255 255/.075);--well:rgb(255 255 255/.04);
+  --line:rgb(255 255 255/.09);--line2:rgb(255 255 255/.18);
+  --ink:#f5f5f7;--ink2:#c7c7cc;--soft:#8e8e93;--acc:var(--red-hi);
+  --glow:rgb(206 1 14/.32);--hdr:rgb(5 5 6/.72);--shadow:0 40px 90px -30px rgb(0 0 0/.85);
+  --gold:#e6c766;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f5f5f7;--bg2:#ffffff;--surf:rgb(255 255 255/.8);--surf2:#ffffff;--well:#f5f5f7;
+  --line:rgb(0 0 0/.08);--line2:rgb(0 0 0/.16);
+  --ink:#1d1d1f;--ink2:#424245;--soft:#6e6e73;--acc:var(--red);
+  --glow:rgb(206 1 14/.16);--hdr:rgb(245 245 247/.78);--shadow:0 40px 80px -36px rgb(20 20 40/.32);
+  --gold:#94731a;
+  color-scheme:light;
+}
+
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-txt);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding-inline:max(5vw,16px)}
-header{position:sticky;top:0;z-index:20;background:rgb(7 8 11/.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;min-height:62px}
-.bar img{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain}
-.brand{font-weight:800;line-height:1.1}.brand small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-.bar .cta{margin-left:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:15px 22px;font:700 17px Rubik,sans-serif;text-decoration:none;cursor:pointer;min-height:54px;transition:transform .15s,filter .15s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.btn.wa{background:var(--wa);color:#05310f;box-shadow:0 10px 30px rgb(37 211 102/.3)}
-.btn.ghost{background:rgb(255 255 255/.06);color:#fff;border:1px solid rgb(255 255 255/.18);font-weight:500}
-.btn.sm{padding:9px 14px;min-height:42px;font-size:14px;border-radius:12px}
-.btn svg{width:22px;height:22px;flex:none}
-.btn.big{font-size:19px;padding:18px 28px;min-height:62px}
-.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 80% 45%,rgb(206 1 14/.28),transparent 70%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-h1{font-size:clamp(38px,6.2vw,68px);line-height:1.02;letter-spacing:-.025em;margin:0 0 14px;font-weight:800;text-wrap:balance}
-h1 em{font-style:normal;color:var(--red2)}
-.lead{color:#d4d4d8;font-size:clamp(18px,1.8vw,21px);max-width:30ch;margin:0 0 22px}
-.ctas{display:flex;gap:10px;flex-wrap:wrap}
-.note{color:var(--soft);font-size:14px;margin:10px 0 0}
-.chans{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:22px}
-.chans .lbl{color:var(--soft);font-size:14px;margin-right:4px}
-.ch{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;margin-right:10px}
-.ch img{width:22px;height:22px}
-.phone{justify-self:center;width:min(320px,86vw);aspect-ratio:9/18;border-radius:44px;background:#0b0d12;border:10px solid #1c1f27;box-shadow:0 0 0 1px #2c303a,0 30px 80px rgb(0 0 0/.6),0 0 90px rgb(206 1 14/.18);overflow:hidden;display:flex;flex-direction:column}
-.phone .top{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:#12151c;border-bottom:1px solid #1f232c}
+::selection{background:rgb(206 1 14/.55);color:#fff}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,20px)}
+.center{text-align:center}
+
+/* ---- Encabezado de vidrio ---- */
+header{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.bar img{width:36px;height:36px;border-radius:9px;background:#fff;object-fit:contain;box-shadow:0 0 0 1px var(--line)}
+.brand{font:var(--tit-w) 16px/1.1 var(--f-tit);letter-spacing:-.02em}
+.brand small{display:block;font:400 12.5px/1.3 var(--f-txt);letter-spacing:0;color:var(--soft);margin-top:2px}
+.acc{margin-left:auto;display:flex;align-items:center;gap:14px}
+#tema.luz{font-size:11.5px}
+
+/* ---- Botones: un solo botón principal (rojo), secundarios neutros ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:0 26px;min-height:52px;font:600 16px/1.15 var(--f-txt);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .2s,box-shadow .25s var(--ease),color .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.pri{background:var(--red);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 12px 32px -12px rgb(206 1 14/.75)}
+.btn.pri:hover{background:#e0101d;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 16px 40px -12px rgb(206 1 14/.85)}
+.btn.sec{background:var(--surf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.sec:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.btn.sec svg{color:var(--wa)}
+.btn.big{min-height:60px;padding:0 34px;font-size:17.5px}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;gap:7px}
+.btn.sm svg{width:16px;height:16px}
+
+/* ---- Títulos ---- */
+h1,h2,h3{font-family:var(--f-tit);font-weight:var(--tit-w);letter-spacing:var(--tit-ls);text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,86px);line-height:.96;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.02;margin:0 0 clamp(32px,4.5vw,60px)}
+.lead{color:var(--ink2);font-size:clamp(19px,1.7vw,23px);line-height:1.4;letter-spacing:-.018em;max-width:30ch;margin:0 0 32px}
+
+/* ---- Hero ---- */
+.hero{position:relative;padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,104px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-10% -10% 0;background:radial-gradient(ellipse 50% 55% at 78% 45%,var(--glow),transparent 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,88px);align-items:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{color:var(--soft);font-size:14px;line-height:1.5;margin:14px 0 0;max-width:46ch}
+
+/* ---- Teléfono (siempre oscuro, es un aparato) ---- */
+.phone{justify-self:center;width:min(310px,86vw);aspect-ratio:9/18.5;border-radius:52px;background:#0b0d12;border:11px solid #17191f;box-shadow:0 0 0 1px #2c2f38,inset 0 0 0 1px #000,var(--shadow),0 0 120px var(--glow);overflow:hidden;display:flex;flex-direction:column;color:#f4f4f5}
+.phone .top{display:flex;align-items:center;gap:10px;padding:16px 16px 11px;background:#12151c;border-bottom:1px solid #1f232c}
 .phone .top img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain}
-.phone .top b{display:block;font-size:14px}.phone .top small{color:var(--wa);font-size:12px}
+.phone .top b{display:block;font-size:14px;font-weight:600}.phone .top small{color:var(--wa);font-size:12px}
 .chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background:radial-gradient(circle at 30% 20%,#141824,#0b0d12)}
-.msg{max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(8px);animation:in .35s forwards}
-.msg.c{align-self:flex-end;background:#1f6f43;border-bottom-right-radius:4px}
-.msg.b{align-self:flex-start;background:#1d212b;border-bottom-left-radius:4px}
+.msg{max-width:82%;padding:9px 12px;border-radius:18px;font-size:13.5px;line-height:1.35;letter-spacing:-.005em;opacity:0;transform:translateY(8px);animation:in .45s var(--ease) forwards}
+.msg.c{align-self:flex-end;background:#1f6f43;border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:#1d212b;border-bottom-left-radius:5px}
 .msg.media{padding:5px;width:60%}
-.msg.media .ph{border-radius:12px;background:#fff;overflow:hidden}
+.msg.media .ph{border-radius:13px;background:#fff;overflow:hidden}
 .msg.media .ph img{width:100%;height:104px;object-fit:contain}
 .msg.qr .ph{padding:6px}.msg.qr .ph img{height:auto}
 .msg.media .cap{padding:6px 7px 3px;font-size:12.5px;color:#d4d4d8}
@@ -72,125 +130,443 @@ h1 em{font-style:normal;color:var(--red2)}
 .typing{align-self:flex-start;background:#1d212b;border-radius:16px;padding:10px 14px;display:flex;gap:4px;opacity:0;animation:in .2s forwards}
 .typing i{width:6px;height:6px;border-radius:50%;background:#8b8f99;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:.25}}@keyframes in{to{opacity:1;transform:none}}
-.ph-foot{padding:10px 12px 14px;background:#12151c;border-top:1px solid #1f232c;color:#6b7080;font-size:12px}
-.ph-foot span{display:block;background:#1a1e27;border-radius:999px;padding:8px 12px}
-section{padding:clamp(44px,6vw,84px) 0}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;font-weight:800;text-wrap:balance}
-.center{text-align:center}
-.steps{list-style:none;margin:22px 0 0;padding:0;max-width:480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.steps li{padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;line-height:1.25;color:var(--soft);transition:color .3s cubic-bezier(.16,1,.3,1),border-color .3s cubic-bezier(.16,1,.3,1),background-color .3s cubic-bezier(.16,1,.3,1)}
-.steps li b{display:block;color:var(--ink);font-size:14px}
-.steps li.on{border-color:rgb(255 36 51/.6);background:rgb(206 1 14/.12);color:#ffd2d5}
-::selection{background:rgb(206 1 14/.6);color:#fff}
-:focus-visible{outline:2px solid #ff6b74;outline-offset:3px}
-.vbox{width:min(340px,86vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px rgb(0 0 0/.55);position:relative;margin:0 auto}
+.ph-foot{padding:10px 12px 16px;background:#12151c;border-top:1px solid #1f232c;color:#6b7080;font-size:12px}
+.ph-foot span{display:block;background:#1a1e27;border-radius:999px;padding:9px 14px}
+
+/* ---- Secciones: más aire y bandas alternas para dar ritmo ---- */
+section{padding:clamp(80px,11vw,150px) 0}
+#como,#preguntas{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* Video */
+.vbox{width:min(360px,86vw);aspect-ratio:9/16;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2),var(--shadow);position:relative;margin:0 auto}
 .vbox video{width:100%;height:100%;object-fit:cover}
-.vbox .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgb(0 0 0/0) 40%,rgb(0 0 0/.55));border:0;cursor:pointer}
-.vbox .play span{width:78px;height:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 10px rgb(206 1 14/.25)}
+.vbox .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgb(0 0 0/0) 45%,rgb(0 0 0/.55));border:0;cursor:pointer}
+.vbox .play span{width:84px;height:84px;border-radius:50%;background:rgb(255 255 255/.16);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 1px rgb(255 255 255/.35),inset 0 1px 0 rgb(255 255 255/.4),0 12px 30px rgb(0 0 0/.35);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vbox .play:hover span{transform:scale(1.06)}
 .vbox .play svg{width:30px;height:30px;margin-left:4px}
-.after{display:flex;justify-content:center;margin-top:20px}
-.founder{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;margin:0 auto 26px;padding:12px 18px;border-radius:16px;background:linear-gradient(135deg,#ce010e,#7a0008);max-width:640px;text-align:center}
-.founder b{font-size:17px}.founder span{color:#ffd2d5;font-size:14px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 20px}
-.plan.hot{border:2px solid var(--red2);box-shadow:0 20px 60px rgb(206 1 14/.25)}
-.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.plan .tier{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.plan.hot .tier{color:var(--red2)}
-.plan .goal{margin:6px 0 6px;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
-.plan .for{margin:0 0 16px;color:var(--soft);font-size:14px}
-.plan .pay{padding:14px 0 12px;border-top:1px solid var(--line)}
-.plan .lbl{display:block;color:var(--soft);font-size:13px;margin-bottom:2px}
-.plan .old{color:var(--soft);text-decoration:line-through;font-size:15px}
-.plan .price{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.plan .mo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border-radius:14px;background:rgb(255 255 255/.04);border:1px solid var(--line);color:var(--soft);font-size:14px}
-.plan .price .from{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
-.plan .split{display:block;margin-top:6px;color:#d4d4d8;font-size:13.5px}
+.after{display:flex;justify-content:center;margin-top:32px}
+
+/* Pasos: sin cajas, numerales grandes y líneas finas */
+.how{list-style:none;margin:0 auto;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.how li{padding-top:24px;border-top:1px solid var(--line2)}
+.how .n{display:block;font:500 clamp(44px,5vw,64px)/1 var(--f-tit);letter-spacing:-.05em;color:var(--acc);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.how h3{margin:0 0 10px;font-size:23px;line-height:1.2}
+.how p{margin:0;color:var(--ink2);font-size:16px}
+.how .chip{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 14px 6px 12px;border-radius:999px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:13px;font-weight:500}
+.how .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red-hi)}
+
+/* Aviso de lanzamiento: discreto, no banner de oferta */
+.founder{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;width:fit-content;max-width:100%;margin:calc(clamp(32px,4.5vw,60px) * -.55) auto clamp(36px,4.5vw,56px);padding:9px 18px;border-radius:999px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;text-align:center}
+.founder b{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.founder b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 0 4px rgb(255 45 58/.18)}
+.founder span{color:var(--soft)}
+
+/* ---- Planes: vidrio, jerarquía clara ---- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--surf);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 0 0 1px var(--line);border-radius:32px;padding:34px 28px 28px}
+.plan.hot{background:linear-gradient(180deg,rgb(206 1 14/.13),transparent 45%),var(--surf);box-shadow:inset 0 0 0 1.5px rgb(255 45 58/.75),0 40px 90px -40px var(--glow)}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -8px rgb(206 1 14/.8)}
+.plan .tier{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.plan.hot .tier{color:var(--acc)}
+.plan .goal{margin:10px 0 8px;font-size:25px;line-height:1.15}
+.plan .for{margin:0 0 22px;color:var(--soft);font-size:15px;line-height:1.45}
+.plan .pay{padding:20px 0 16px;border-top:1px solid var(--line)}
+.plan .lbl{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.plan .price{font:var(--tit-w) clamp(40px,3.8vw,50px)/1 var(--f-tit);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.plan .price .from{font:500 15px var(--f-txt);color:var(--soft);letter-spacing:0}
+.plan .split{display:block;margin-top:8px;color:var(--soft);font-size:13.5px}
+.plan .mo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border-radius:18px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);font-size:14px}
 .plan .mo .since{display:block;font-size:12px;color:var(--soft)}
-.plan .quota{margin:-8px 0 16px;font-size:14px;color:var(--soft)}.plan .quota b{color:var(--ink)}
-.plan .fine{margin:-8px 0 16px;color:var(--soft);font-size:13px}
-.plan .mo b{font-size:20px;color:#fff}.plan .mo small{font-size:13px;font-weight:500;color:var(--soft)}
-.plan ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;line-height:1.4;flex:1;align-content:start}
-.plan li{padding-left:26px;position:relative}
-.plan li::before{content:"";position:absolute;left:3px;top:.38em;width:6px;height:11px;border:solid var(--red2);border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
+.plan .mo b{font:var(--tit-w) 22px/1 var(--f-tit);letter-spacing:-.03em;color:var(--ink)}
+.plan .mo small{font:500 13px var(--f-txt);color:var(--soft);letter-spacing:0}
+.plan .quota{margin:0 0 20px;font-size:14px;color:var(--soft)}.plan .quota b{color:var(--ink);font-weight:600}
+.plan .fine{margin:-10px 0 20px;color:var(--soft);font-size:13px}
+.plan ul{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:11px;font-size:15px;line-height:1.45;color:var(--ink2);flex:1;align-content:start}
+.plan li{padding-left:28px;position:relative}
+.plan li b{color:var(--ink);font-weight:600}
+.plan li::before{content:"";position:absolute;left:4px;top:.36em;width:6px;height:11px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(40deg)}
 .plan li.all{padding-left:0;color:var(--soft);font-size:14px}.plan li.all::before{content:none}
-.plan .btn{width:100%;font-size:15px;text-align:center}
-/* Un solo sistema de marca: Pro destaca por borde rojo; Premium lleva solo un acento dorado sobrio */
-.plan .btn.line{background:rgb(37 211 102/.08);color:#e9fff1;border:1px solid rgb(37 211 102/.55);box-shadow:none}
-.plan.gold{border-color:rgb(212 175 55/.45)}
-.plan.gold .tag{background:#2a2312;color:#ecd27a;border:1px solid rgb(212 175 55/.5)}
-.plan.gold .tier{color:#ecd27a}
-.plan.gold li::before{border-color:#ecd27a}
-.incl{max-width:760px;margin:26px auto 0;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--soft);font-size:15px}
-.incl b{color:var(--ink)}
-.incl ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
-.auto{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:760px;margin:16px auto 0;padding:18px 22px;border-radius:18px;border:1px dashed rgb(255 36 51/.55);background:rgb(206 1 14/.08);text-decoration:none;transition:border-color .2s,background-color .2s}
-.auto:hover{border-style:solid;background:rgb(206 1 14/.14)}
-.auto b{display:block;font-size:17px}.auto span{color:#d4d4d8;font-size:14.5px}
-.auto .go{flex:none;padding:10px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:15px}
-.how{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.how li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
-.how .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgb(206 1 14/.15);border:1px solid rgb(255 36 51/.55);color:#ffd2d5;font-weight:800;margin-bottom:14px}
-.how h3{margin:0 0 6px;font-size:19px;line-height:1.25}
-.how p{margin:0;color:#c4c4cc;font-size:15px}
-.how .chip{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgb(255 255 255/.05);border:1px solid var(--line);color:#e4e4e7;font-size:13px;font-weight:500}
-.final{border-radius:28px;padding:clamp(30px,5vw,56px) 20px;background:radial-gradient(ellipse at 50% 0%,rgb(37 211 102/.16),transparent 60%),var(--card);border:1px solid var(--line)}
-.final p{color:var(--soft);margin:-12px 0 22px}
-.faq{display:grid;gap:10px;max-width:760px;margin:0 auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px}
-summary{cursor:pointer;font-weight:500;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--red2);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
-details p{margin:8px 0 0;color:var(--soft)}
-footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--soft);font-size:14px;text-align:center}
-footer .legal{color:var(--ink);margin-bottom:6px}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgb(7 8 11/0),rgb(7 8 11/.95) 35%);display:none}
+.plan .btn{width:100%;font-size:15px;text-align:center;min-height:54px;padding:0 18px}
+.plan.gold{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+.plan.gold .tag{background:#1d1808;color:#ecd27a;box-shadow:inset 0 0 0 1px rgb(212 175 55/.55)}
+.plan.gold .tier{color:var(--gold)}
+.plan.gold li::before{border-color:var(--gold)}
+
+/* ---- Preguntas: lista limpia con separadores ---- */
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line2)}
+details{border-bottom:1px solid var(--line2)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 4px;font:500 clamp(17px,1.6vw,20px)/1.35 var(--f-tit);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:400 20px/1 var(--f-txt);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:-6px 4px 24px;color:var(--ink2);max-width:62ch}
+
+/* ---- Cierre ---- */
+.final{position:relative;overflow:hidden;border-radius:44px;padding:clamp(56px,8vw,110px) 24px;background:radial-gradient(ellipse 60% 70% at 50% 0%,var(--glow),transparent 70%),var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.final h2{margin-bottom:18px;font-size:clamp(36px,5.4vw,68px)}
+.final p{color:var(--ink2);font-size:clamp(17px,1.5vw,20px);margin:0 0 34px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--soft);font-size:13.5px;text-align:center}
+footer .legal{color:var(--ink2);margin-bottom:6px}
+footer .legal b{color:var(--ink);font-weight:600}
+
+/* ---- Barra fija en celular y botón flotante ---- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:14px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 40%);display:none}
 .sticky .btn{width:100%}
-.float{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgb(0 0 0/.45)}
-.float svg{width:34px;height:34px}
+.float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -6px rgb(0 0 0/.5);transition:transform .3s var(--ease)}
+.float:hover{transform:scale(1.06)}
+.float svg{width:30px;height:30px}
+
 @media(max-width:860px){
   .hgrid{grid-template-columns:1fr}
   .plans,.how{grid-template-columns:1fr}.plan.hot{order:-1}
   .bar .cta{display:none}
   .sticky{display:block}.float{display:none}
   .ctas .btn{flex:1 1 100%}
+  footer{padding-bottom:120px}
+  .plans{gap:28px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.msg,.typing{opacity:1;transform:none}}
+/* ============ Fase 2: hero ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;padding:6px 15px 6px 7px;border-radius:999px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.eyebrow .ics{display:flex}
+.eyebrow .ics img{width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--bg)}
+.eyebrow .ics img+img{margin-left:-5px}
+.ctas{align-items:center}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;border-radius:999px;transition:color .2s}
+.link svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.link:hover{color:var(--acc)}.link:hover svg{transform:translateY(3px)}
+/* Beneficios: línea de íconos que se enciende al ritmo del chat */
+.steps{list-style:none;margin:40px 0 0;padding:24px 0 0;max-width:680px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{padding:0 16px;border-left:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--soft)}
+.steps li:first-child{padding-left:0;border-left:0}
+.steps li b{display:block;color:var(--ink2);font-size:14px;font-weight:600;line-height:1.3;margin-bottom:3px;transition:color .4s var(--ease)}
+.steps .ic{display:grid;place-items:center;width:38px;height:38px;margin-bottom:14px;border-radius:12px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);transition:background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
+.steps .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps li.on b{color:var(--ink)}
+.steps li.on .ic{background:var(--red);color:#fff;box-shadow:0 10px 24px -8px rgb(206 1 14/.75)}
+/* Teléfono + selector de rubro */
+.hdemo{display:flex;flex-direction:column;align-items:center;gap:24px}
+.phone .top .av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;font:600 12.5px var(--f-txt);color:#fff;letter-spacing:.02em}
+.phone .top .av img{width:100%;height:100%;object-fit:contain}
+.who,.chat{transition:opacity .38s var(--ease)}
+.who.out,.chat.out{opacity:0}
+.msg.card{padding:0;width:74%;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:7px;padding:9px 12px 8px;font-size:12.5px;font-weight:600;color:#fff;border-bottom:1px solid rgb(255 255 255/.08)}
+.card-h::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red-hi)}
+.card-r{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;font-size:12.5px;color:#c7c7cc}
+.card-r:last-child{padding-bottom:9px}
+.card-r span:last-child{color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card-r.tot{margin-top:2px;padding-top:8px;border-top:1px solid rgb(255 255 255/.08);font-weight:600;color:#fff}
+.rubros{display:flex;gap:4px;max-width:100%;padding:5px;border-radius:999px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow-x:auto;scrollbar-width:none}
+.rubros button{flex:none;border:0;background:none;color:var(--soft);font:500 13.5px/1 var(--f-txt);letter-spacing:-.01em;padding:9px 15px;border-radius:999px;cursor:pointer;transition:background-color .3s var(--ease),color .3s,box-shadow .3s var(--ease)}
+.rubros button:hover{color:var(--ink)}
+.rubros button[aria-pressed="true"]{background:var(--surf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2),0 6px 16px -8px rgb(0 0 0/.4)}
+:root[data-theme="light"] .rubros button[aria-pressed="true"]{background:#fff}
+
+@media(max-width:860px){
+  .hero{padding-top:26px}
+  /* En celular: título → texto → chat (se ve en la primera pantalla) → botón → beneficios */
+  .hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .htxt{display:contents}
+  .eyebrow{order:1;align-self:flex-start;margin-bottom:18px;font-size:12.5px}
+  .hgrid h1{order:2;margin-bottom:14px}
+  .lead{order:3;margin-bottom:22px;font-size:18px}
+  .hdemo{order:4;margin-bottom:30px;gap:16px}
+  .ctas{order:5}.note{order:6}.steps{order:7}
+  .link{display:none}
+  .phone{width:min(310px,84vw);aspect-ratio:auto;height:430px;border-radius:44px;border-width:9px}
+  .rubros button{padding:8px 11px;font-size:13px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin-top:34px}
+  .steps li,.steps li:first-child{padding:0;border:0}
+}
+/* ============ Fase 6: planes y precios ============ */
+/* Opción de S/ 99 arriba, antes de los planes */
+.small{display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto clamp(40px,5vw,64px);padding:16px 18px 16px 16px;border-radius:22px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.small:hover{box-shadow:inset 0 0 0 1px var(--line2);transform:translateY(-2px)}
+.small-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);color:var(--wa)}
+.small-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small-t{flex:1}
+.small-t b{display:block;font:var(--tit-w) 16.5px/1.3 var(--f-tit);letter-spacing:-.02em}
+.small-t span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.small .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line2);font-weight:600;font-size:14px}
+.small .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.small:hover .go svg{transform:translateX(3px)}
+/* Tarjetas más cortas: precio grande, una línea de mensualidad, 3 beneficios */
+.plans{align-items:stretch}
+.plan{padding:32px 28px 28px}
+.plan .tier{display:flex;align-items:center;gap:10px;min-height:26px}
+.plan .pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:11px;letter-spacing:.06em;font-weight:600;background:rgb(255 45 58/.12);color:var(--acc);box-shadow:inset 0 0 0 1px rgb(255 45 58/.35)}
+.plan.gold .pill{background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+.plan .goal{min-height:2.3em}
+.plan .for{margin-bottom:20px}
+.plan .pay{padding:22px 0 14px}
+.plan .pay .lbl{margin:8px 0 0}
+.plan .mo{display:block;margin:0 0 22px;padding:0 0 20px;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
+.plan .mo b{font-size:20px}
+.plan .mo span{display:block;margin-top:5px;font-size:13px}
+.plan ul{gap:12px;margin-bottom:28px}
+.plan.hot{box-shadow:inset 0 0 0 1.5px rgb(255 45 58/.6),0 50px 100px -50px var(--glow)}
+@media(min-width:861px){.plan.hot{margin-top:-14px;padding-top:46px;padding-bottom:42px}}
+.incl-1{text-align:center;color:var(--soft);font-size:14.5px;margin:36px auto 0;max-width:60ch}
+/* Tabla comparativa desplegable */
+.cmp{max-width:1000px;margin:22px auto 0;border:0}
+.cmp>summary{justify-content:center;gap:12px;width:fit-content;margin:0 auto;padding:12px 20px 12px 22px;border-radius:999px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line2);font:600 15px/1.2 var(--f-txt);letter-spacing:-.01em}
+.cmp>summary:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.cmp>summary::after{width:22px;height:22px;font-size:16px}
+.cmp-in{margin-top:28px;border-radius:28px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:8px 0 24px;overflow:hidden}
+.cmp-scroll{overflow-x:auto}
+.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:14px 18px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp tbody th{text-align:left;font-weight:500;color:var(--ink);width:40%}
+.cmp tbody th small{display:block;color:var(--soft);font-size:12.5px;font-weight:400;margin-top:2px}
+.cmp thead th{font:var(--tit-w) 17px/1.2 var(--f-tit);letter-spacing:-.02em;padding-top:20px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.cmp td{color:var(--ink2);font-variant-numeric:tabular-nums}
+.cmp .h{background:rgb(255 45 58/.06)}
+.cmp thead .h{color:var(--acc)}
+.cmp tr.grp th{text-align:left;padding:22px 18px 8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border-bottom:0;background:none}
+.cmp i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:0;font-style:normal}
+.cmp i.y{background:var(--red)}
+.cmp i.y::before{content:"";width:5px;height:9px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.cmp i.n::before{content:"";width:10px;height:1.5px;border-radius:2px;background:var(--line2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp-notes{margin:22px 18px 0;padding:0 0 0 20px;color:var(--soft);font-size:13.5px;display:grid;gap:6px}
+:root[data-theme="light"] .cmp-in,:root[data-theme="light"] .small{background:#fff}
+
+/* ============ Fase 7: preguntas, cierre y pie ============ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.faq-head{position:sticky;top:110px}
+.faq-head h2{margin-bottom:18px}
+.faq-head p{color:var(--ink2);margin:0 0 24px;max-width:30ch}
+.faq-grid .faq{max-width:none;margin:0}
+details p{line-height:1.6}
+summary{transition:color .2s}
+summary:hover{color:var(--acc)}
+details[open] summary::after{background:var(--red);color:#fff;box-shadow:none}
+details[open] p{animation:in .4s var(--ease) both;transform:translateY(-4px)}
+/* Cierre con más presencia */
+#cierre{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.final{padding:clamp(64px,9vw,130px) 24px clamp(52px,7vw,96px);background:radial-gradient(ellipse 70% 80% at 50% 0%,rgb(206 1 14/.35),transparent 70%),radial-gradient(ellipse 40% 50% at 50% 100%,rgb(206 1 14/.12),transparent 70%),var(--surf)}
+:root[data-theme="light"] .final{background:radial-gradient(ellipse 70% 80% at 50% 0%,rgb(206 1 14/.14),transparent 70%),#fff}
+.final-logo{width:64px;height:64px;margin:0 auto 30px;border-radius:18px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 0 0 1px var(--line),0 20px 50px -14px var(--glow)}
+.final h2{font-size:clamp(40px,6vw,80px);line-height:.98;margin-bottom:22px}
+.final p{max-width:42ch;margin-inline:auto}
+.final-ctas{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.final-trust{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin:40px 0 0;padding:0;color:var(--soft);font-size:14px}
+.final-trust li{display:inline-flex;align-items:center;gap:8px}
+.final-trust li::before{content:"";width:5px;height:9px;margin-top:-3px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(40deg)}
+/* Pie formal */
+footer{text-align:left;padding:clamp(56px,7vw,88px) 0 40px;font-size:14px}
+.ft{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr);gap:40px 32px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.ft-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ft-logo img{width:36px;height:36px;border-radius:9px;background:#fff;object-fit:contain;box-shadow:0 0 0 1px var(--line)}
+.ft-logo b{color:var(--ink);font:var(--tit-w) 16px/1.2 var(--f-tit);letter-spacing:-.02em}
+.ft-brand p{margin:0;max-width:34ch;line-height:1.55}
+.ft-col{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.ft-col h3{margin:0 0 4px;font:600 12px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.ft-col a{text-decoration:none;color:var(--soft);transition:color .2s;overflow-wrap:anywhere}
+.ft-col a:hover{color:var(--ink)}
+.ft-col .lr{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 14px 8px 11px;border-radius:12px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-weight:500}
+.ft-col .lr svg{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linejoin:round}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:24px;font-size:13px}
+.ft-legal b{color:var(--ink2);font-weight:600}
+
+@media(max-width:860px){
+  .small{flex-wrap:wrap;gap:12px 14px}
+  .small .go{width:100%;justify-content:center}
+  .plan .goal{min-height:0}
+  .cmp>summary{width:100%;justify-content:space-between}
+  .cmp-in{margin-inline:calc(max(5vw,20px) * -1);border-radius:0;box-shadow:none;border-block:1px solid var(--line)}
+  .cmp table{min-width:0;font-size:12.5px;table-layout:fixed}
+  .cmp th,.cmp td{padding:11px 4px}
+  .cmp tbody th{width:44%;padding-left:16px;font-size:13px}
+  .cmp thead th{font-size:13px;padding-top:16px}
+  .cmp tr.grp th{padding-left:16px}
+  .cmp td{overflow-wrap:anywhere}
+  .cmp tbody th small{display:none}
+  .faq-grid{grid-template-columns:1fr;gap:8px}
+  .faq-head{position:static}
+  .final{border-radius:32px}
+  .final-ctas .btn{flex:1 1 100%}
+  .final-trust{flex-direction:column;align-items:center;gap:10px}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft-brand{grid-column:1/-1}
+  .ft-col:nth-child(2){grid-column:1/-1}
+  .ft-legal{flex-direction:column}
+}
+/* ============ Fase 8: movimiento y pulido ============ */
+section,.hero{scroll-margin-top:64px}
+/* Aparición suave al bajar (solo si hay JS y el visitante no pidió menos movimiento) */
+.js [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-rv].vis{opacity:1;transform:none}
+/* Tarjetas que responden al cursor y al dedo */
+.plan{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+@media(hover:hover){
+  .plan:hover{transform:translateY(-6px)}
+  .plan.std:hover,.plan.gold:hover{box-shadow:inset 0 0 0 1px var(--line2),0 40px 80px -40px rgb(0 0 0/.6)}
+  .ft-col .lr:hover{box-shadow:inset 0 0 0 1px var(--acc)}
+}
+.small:active,.cmp>summary:active,summary:active{transform:scale(.985)}
+.cmp>summary,summary{transition:transform .2s var(--ease),color .2s,box-shadow .2s}
+/* Barra fija del celular y botón flotante: se esconden donde estorban */
+.sticky,.float{transition:transform .45s var(--ease),opacity .3s}
+.sticky.off{transform:translateY(110%);opacity:0;pointer-events:none}
+.float.off{transform:scale(.6);opacity:0;pointer-events:none}
+@media(max-width:860px){footer{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.msg,.typing{opacity:1;transform:none}.js [data-rv]{opacity:1;transform:none;transition:none}.plan:hover{transform:none}}
+/* Interruptor Light / Dark de vidrio (ATS).
+   Inspirado en el video de referencia: píldora con brillo, aro de vidrio que viaja
+   y un disco con sol (Light) o luna (Dark). El estado lo da <html data-theme>,
+   así que el botón siempre coincide con el tema aunque se cambie por otro lado. */
+@property --luz-cerca { syntax: '<color>'; inherits: true; initial-value: #ffbe0b; }
+@property --luz-lejos { syntax: '<color>'; inherits: true; initial-value: #f6dc7e; }
+@property --luz-brillo { syntax: '<color>'; inherits: true; initial-value: rgb(255 184 0 / .55); }
+@property --luz-px { syntax: '<percentage>'; inherits: true; initial-value: 20%; }
+
+.luz {
+  --luz-cerca: #ffbe0b; --luz-lejos: #f6dc7e; --luz-brillo: rgb(255 176 0 / .55); --luz-px: 20%;
+  --luz-w: 6.6em; --luz-h: 2.5em; --luz-aro: 3.15em; --luz-sale: .32em;
+  --luz-dur: .72s; --luz-curva: cubic-bezier(.62, 0, .22, 1.12);
+  position: relative; flex: none; display: inline-block; vertical-align: middle;
+  width: var(--luz-w); height: var(--luz-h); margin: 0 var(--luz-sale);
+  padding: 0; border: 0; border-radius: 999px; background: none; color: #fff;
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  letter-spacing: -.01em; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  transition: --luz-cerca var(--luz-dur) ease, --luz-lejos var(--luz-dur) ease, --luz-brillo var(--luz-dur) ease, --luz-px var(--luz-dur) var(--luz-curva);
+}
+:root[data-theme="dark"] .luz { --luz-cerca: #a51cff; --luz-lejos: #3427d6; --luz-brillo: rgb(108 40 255 / .62); --luz-px: 80%; }
+.luz:hover, .luz:active { background: none; transform: none; }
+.luz:focus-visible { outline: 2px solid #ce010e; outline-offset: 5px; }
+
+/* Píldora: el color se concentra donde está el aro y se aclara hacia el texto. */
+.luz-pista {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  background:
+    radial-gradient(120% 160% at var(--luz-px) 50%, var(--luz-cerca) 0 28%, color-mix(in srgb, var(--luz-cerca) 45%, var(--luz-lejos)) 55%, var(--luz-lejos) 100%);
+  border: 1px solid rgb(255 255 255 / .38);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .5),
+    inset 0 -.35em .7em rgb(0 0 0 / .12),
+    0 .55em 1.5em -.25em var(--luz-brillo),
+    0 .15em .35em rgb(0 0 0 / .12);
+}
+/* Reflejo de vidrio arriba */
+.luz-pista::after {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 1px; height: 42%;
+  border-radius: 999px; background: linear-gradient(rgb(255 255 255 / .32), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+
+/* Palabras: "Light" a la derecha cuando el aro está a la izquierda, "Dark" al revés. */
+.luz-txt {
+  position: absolute; top: 50%; translate: 0 -50%; font-size: .98em; white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .22);
+  transition: opacity calc(var(--luz-dur) * .55) ease, filter calc(var(--luz-dur) * .55) ease, transform var(--luz-dur) var(--luz-curva);
+}
+.luz-claro { right: .95em; }
+.luz-oscuro { left: 1.05em; opacity: 0; filter: blur(4px); transform: translateX(1.4em); }
+:root[data-theme="dark"] .luz-claro { opacity: 0; filter: blur(4px); transform: translateX(-1.4em); }
+:root[data-theme="dark"] .luz-oscuro { opacity: 1; filter: none; transform: none; transition-delay: calc(var(--luz-dur) * .25); }
+:root:not([data-theme="dark"]) .luz-claro { transition-delay: calc(var(--luz-dur) * .25); }
+
+/* Aro de vidrio: más grande que la píldora, sobresale un poco, viaja de lado a lado. */
+.luz-perilla {
+  position: absolute; top: 50%; left: 0; width: var(--luz-aro); height: var(--luz-aro);
+  margin-top: calc(var(--luz-aro) / -2);
+  transform: translateX(calc(var(--luz-sale) * -1));
+  transition: transform var(--luz-dur) var(--luz-curva);
+}
+:root[data-theme="dark"] .luz-perilla { transform: translateX(calc(var(--luz-w) - var(--luz-aro) + var(--luz-sale))); }
+.luz-aro {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / .16) 72%, rgb(255 255 255 / .06));
+  border: 1px solid rgb(255 255 255 / .62);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / .55),
+    inset 0 -.25em .6em rgb(255 255 255 / .14),
+    0 .3em .9em rgb(0 0 0 / .16);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.5); backdrop-filter: blur(1.5px) saturate(1.5);
+  transition: scale .18s ease;
+}
+/* Brillo curvo arriba a la izquierda y labio claro abajo, como el vidrio del video */
+.luz-aro::before {
+  content: ""; position: absolute; inset: 6%; border-radius: 50%;
+  border-top: 1.5px solid rgb(255 255 255 / .55); border-left: 1px solid rgb(255 255 255 / .2);
+  border-right: 1px solid transparent; border-bottom: 1px solid transparent; rotate: -18deg;
+}
+.luz-aro::after {
+  content: ""; position: absolute; left: 30%; right: 30%; bottom: 9%; height: 8%;
+  border-radius: 999px; background: rgb(255 255 255 / .32); filter: blur(.5px);
+}
+.luz-disco {
+  position: absolute; inset: 17%; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--luz-cerca) 70%, #fff), var(--luz-cerca) 58%, color-mix(in srgb, var(--luz-cerca) 80%, #000));
+  box-shadow: 0 0 1.1em var(--luz-brillo), inset 0 -2px 4px rgb(0 0 0 / .12);
+}
+.luz-disco svg {
+  grid-area: 1 / 1; width: 1.12em; height: 1.12em; fill: #fff;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .2));
+  transition: opacity calc(var(--luz-dur) * .5) ease, transform var(--luz-dur) var(--luz-curva);
+}
+.luz-sol { transform: none; }
+.luz-luna { opacity: 0; transform: rotate(-90deg) scale(.4); }
+:root[data-theme="dark"] .luz-sol { opacity: 0; transform: rotate(90deg) scale(.4); }
+:root[data-theme="dark"] .luz-luna { opacity: 1; transform: none; }
+
+/* Al tocar: el aro se aprieta; mientras viaja, se estira un poco (se siente líquido). */
+.luz:active .luz-aro { scale: .93; }
+.luz.luz-viaja .luz-aro { animation: luz-estira var(--luz-dur) var(--luz-curva); }
+@keyframes luz-estira { 0% { scale: 1; } 35% { scale: 1.14 .9; } 70% { scale: .97 1.03; } 100% { scale: 1; } }
+
+/* Tamaño compacto (barras de celular) */
+.luz.luz-chico { font-size: 12px; }
+
+/* Mientras cambia el tema, toda la página funde sus colores (menos el propio interruptor). */
+html.luz-cambia :not(.luz, .luz *),
+html.luz-cambia :not(.luz, .luz *)::before,
+html.luz-cambia :not(.luz, .luz *)::after {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease, box-shadow .5s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luz, .luz * , .luz *::before, .luz *::after { transition: none !important; animation: none !important; }
+}
 </style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></symbol></svg>
 
 <header><div class="wrap bar">
-  <img src="img/logo.webp" alt="ATS" width="40" height="40">
+  <img src="img/logo-128.webp" alt="ATS" width="40" height="40">
   <div class="brand">Automatic Systems<small>Automatización con IA</small></div>
-  <a class="btn wa sm cta" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos</a>
+  <div class="acc"><button id="tema" data-luz type="button" aria-label="Cambiar tema"></button><a class="btn pri sm cta" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos</a></div>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap hgrid">
-  <div>
+  <div class="htxt">
+    <span class="eyebrow"><span class="ics"><img src="img/ic-whatsapp.webp" alt="" width="22" height="22"><img src="img/ic-instagram.webp" alt="" width="22" height="22"><img src="img/ic-facebook.webp" alt="" width="22" height="22"></span>IA para WhatsApp, Instagram y Facebook</span>
     <h1>Tu negocio <em>vende solo</em>, las 24 horas.</h1>
     <p class="lead">Un asistente con IA responde tus chats, envía fotos y cobra con QR.</p>
     <div class="ctas">
-      <a class="btn wa big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="btn pri big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="link" href="#demo">Ver la demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
-    <p class="note">Pagas la mitad al empezar y la otra mitad cuando ya funciona · Precio de lanzamiento para los 5 primeros</p>
+    <p class="note">Pagas la mitad al empezar y la otra mitad cuando ya funciona.</p>
     <ol class="steps" id="steps" aria-label="Lo que hace por ti">
-      <li><b>Responde como una persona</b>24/7, sin sonar a robot</li>
-      <li><b>Envía fotos y catálogo</b>Tus productos al instante</li>
-      <li><b>Toma pedidos y cobra</b>Con QR de Yape</li>
-      <li><b>Te avisa cuando hay venta</b>Tú solo cierras</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8.5 10.5h7"/></svg></span><b>Responde como una persona</b>24/7, sin sonar a robot</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15.5l-5-5-9 8.5"/></svg></span><b>Envía fotos y catálogo</b>Tus productos al instante</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h1.5M19.5 14v2"/></svg></span><b>Toma pedidos y cobra</b>Con QR de Yape</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z"/><path d="M10 21h4"/></svg></span><b>Te avisa cuando hay venta</b>Tú solo cierras</li>
     </ol>
-    <div class="chans"><span class="lbl">Funciona en</span>
-      <span class="ch"><img src="img/ic-whatsapp.png" alt="">WhatsApp Business</span>
-      <span class="ch"><img src="img/ic-instagram.png" alt="">Instagram</span>
-      <span class="ch"><img src="img/ic-facebook.png" alt="">Facebook</span>
-    </div>
   </div>
-  <div class="phone" aria-label="Ejemplo de conversación con el asistente">
-    <div class="top"><img src="img/logo.webp" alt=""><div><b>Tu negocio</b><small>● en línea</small></div></div>
-    <div class="chat" id="chat"></div>
-    <div class="ph-foot"><span>Escribe un mensaje</span></div>
+  <div class="hdemo">
+    <div class="phone" aria-label="Ejemplo de conversación con el asistente">
+      <div class="top"><span class="av" id="av"></span><div class="who" id="who"><b id="nego">Tu negocio</b><small>● en línea</small></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="ph-foot"><span>Escribe un mensaje</span></div>
+    </div>
+    <div class="rubros" id="rubros" role="group" aria-label="Ver un ejemplo por tipo de negocio"></div>
   </div>
 </div></div>
 
@@ -200,7 +576,7 @@ footer .legal{color:var(--ink);margin-bottom:6px}
     <video id="vdemo" src="media/demo.mp4" poster="media/demo-poster.webp" preload="metadata" playsinline controls></video>
     <button class="play" id="vplay" aria-label="Reproducir demo (3:47)"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span></button>
   </div>
-  <div class="after"><a class="btn wa" href="#" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
+  <div class="after"><a class="btn pri" href="#" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
 </div></section>
 
 <section id="como"><div class="wrap">
@@ -215,114 +591,296 @@ footer .legal{color:var(--ink);margin-bottom:6px}
 <section id="planes"><div class="wrap">
   <h2 class="center">¿Qué quieres que pase en tu negocio?</h2>
   <div class="founder"><b>Precio de lanzamiento para los primeros 5 negocios</b><span>Tu mensualidad no sube durante 12 meses</span></div>
+  <a class="small" href="registro/">
+    <span class="small-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8.5 10.5h7"/></svg></span>
+    <span class="small-t"><b>¿Empiezas pequeño? Actívalo tú mismo desde S/ 99 al mes</b><span>Solo WhatsApp, sin costo de instalación. Te registras en 2 minutos.</span></span>
+    <span class="go">Registrarme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
   <div class="plans">
     <article class="plan std">
       <p class="tier">Estándar</p>
       <h3 class="goal">Tu WhatsApp responde solo</h3>
-      <p class="for">Para ti si pierdes ventas por no contestar a tiempo.</p>
-      <div class="pay"><span class="lbl">Implementación</span><div class="price">S/ 490</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
-      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b>S/ 249<small>/mes</small></b></div>
-      <p class="quota">Incluye hasta <b>3,000 respuestas</b> al mes</p>
+      <p class="for">Si pierdes ventas por no contestar a tiempo.</p>
+      <div class="pay"><div class="price">S/ 490</div><span class="lbl">implementación · pagas la mitad al empezar</span></div>
+      <div class="mo"><b>S/ 249<small>/mes</small></b><span>desde que lo recibes · 3,000 respuestas</span></div>
       <ul>
-        <li>Ningún cliente se queda sin respuesta, ni de noche ni el domingo.</li>
-        <li>Tus clientes ven fotos, videos y precios al instante, sin que tú busques nada.</li>
-        <li>Cuando alguien quiere hablar contigo, te avisa al celular.</li>
+        <li>Responde al instante, de noche y en domingo.</li>
+        <li>Envía fotos, videos y precios sin que tú busques nada.</li>
+        <li>Te avisa al celular cuando alguien quiere hablar contigo.</li>
       </ul>
-      <a class="btn line" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar)."><svg><use href="#wa"/></svg>Quiero que mi WhatsApp responda solo</a>
+      <a class="btn sec" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar)."><svg><use href="#wa"/></svg>Elegir Estándar</a>
     </article>
-    <article class="plan hot"><span class="tag">Recomendado</span>
-      <p class="tier">Pro</p>
+    <article class="plan hot">
+      <p class="tier">Pro <span class="pill">Recomendado</span></p>
       <h3 class="goal">Vende en todas tus redes y deja de anotar pedidos</h3>
-      <p class="for">Para ti si te escriben por WhatsApp, Instagram y Facebook.</p>
-      <div class="pay"><span class="lbl">Implementación</span><div class="price">S/ 990</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
-      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b>S/ 449<small>/mes</small></b></div>
-      <p class="quota">Incluye hasta <b>6,000 respuestas</b> al mes</p>
+      <p class="for">Si te escriben por WhatsApp, Instagram y Facebook.</p>
+      <div class="pay"><div class="price">S/ 990</div><span class="lbl">implementación · pagas la mitad al empezar</span></div>
+      <div class="mo"><b>S/ 449<small>/mes</small></b><span>desde que lo recibes · 6,000 respuestas</span></div>
       <ul>
         <li class="all">Todo lo del Estándar, y además:</li>
-        <li>Atiende WhatsApp, Instagram y Facebook a la vez: no se pierde ningún mensaje.</li>
-        <li><b>Regatea por ti</b> dentro de los descuentos que tú decides, y cierra la venta sin rebajar de más.</li>
-        <li>Toma el pedido, envía tu QR de Yape y lo deja anotado: se acabaron los cuadernos y los pedidos olvidados.</li>
-        <li>Te avisa cuando un cliente está listo para pagar.</li>
+        <li>WhatsApp, Instagram y Facebook atendidos a la vez.</li>
+        <li><b>Regatea por ti</b> sin pasar los descuentos que tú decides.</li>
+        <li>Toma el pedido y cobra con tu QR de Yape.</li>
       </ul>
-      <a class="btn wa" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Quiero vender en todas mis redes</a>
+      <a class="btn pri" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Elegir Pro</a>
     </article>
-    <article class="plan gold"><span class="tag">Máximo nivel</span>
-      <p class="tier">Premium</p>
+    <article class="plan gold">
+      <p class="tier">Premium <span class="pill">Para equipos</span></p>
       <h3 class="goal">Tu equipo vende más, con todo bajo control</h3>
-      <p class="for">Para ti si tienes un equipo y quieres seguir cada venta.</p>
-      <div class="pay"><span class="lbl">Implementación</span><div class="price"><small class="from">Desde</small> S/ 1,790</div><span class="split">Mitad al empezar, mitad cuando ya funciona</span></div>
-      <div class="mo"><span>Mensualidad<small class="since">empieza al recibirlo</small></span><b><small class="from">desde</small> S/ 749<small>/mes</small></b></div>
-      <p class="quota">Incluye hasta <b>12,000 respuestas</b> al mes</p>
-      <p class="fine">El precio final depende del tamaño de tu equipo; te lo confirmamos antes de empezar.</p>
+      <p class="for">Si tienes un equipo y quieres seguir cada venta.</p>
+      <div class="pay"><div class="price"><small class="from">desde</small> S/ 1,790</div><span class="lbl">implementación · según tu equipo</span></div>
+      <div class="mo"><b><small class="from">desde</small> S/ 749<small>/mes</small></b><span>desde que lo recibes · 12,000 respuestas</span></div>
       <ul>
         <li class="all">Todo lo del Pro, y además:</li>
-        <li><b>Tu propio sistema de ventas:</b> los chats de WhatsApp, Instagram y Facebook en un solo lugar, y cada venta queda registrada.</li>
-        <li>Resumen del mes con gráficos, y reportes en <b>PDF o Excel</b> con un solo botón.</li>
-        <li>Lo revisas desde tu <b>celular</b> o tu computadora, estés donde estés.</li>
-        <li><b>Nuestra IA más avanzada:</b> entiende audios, preguntas difíciles y regateos complicados.</li>
-        <li>Tu equipo entra a la conversación cuando hace falta, y el cliente sigue atendido sin cortes.</li>
-        <li>Sabes a quién volver a escribir, para que ninguna venta se enfríe.</li>
+        <li><b>Tu propio sistema de ventas:</b> todos los chats y ventas en un solo lugar.</li>
+        <li>Reportes del mes en <b>PDF o Excel</b> con un botón.</li>
+        <li>Tu equipo entra a la conversación cuando hace falta.</li>
       </ul>
-      <a class="btn line" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><svg><use href="#wa"/></svg>Quiero el plan Premium</a>
+      <a class="btn sec" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><svg><use href="#wa"/></svg>Elegir Premium</a>
     </article>
   </div>
-  <div class="incl"><b>La mensualidad empieza recién cuando recibes tu asistente listo, e incluye</b> tu asistente funcionando todos los días, soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.
-    <ul>
-      <li>Responder a tus clientes no tiene costo extra de WhatsApp.</li>
-      <li>Si un mes necesitas más respuestas, puedes sumar un paquete adicional.</li>
-      <li>Los mensajes que envíes por tu cuenta después de 24 horas los cobra Meta aparte, según su tarifa.</li>
-    </ul>
-  </div>
-  <a class="auto" href="registro/"><span><b>¿Negocio pequeño? Actívalo tú mismo desde S/ 99 al mes</b>Solo WhatsApp y sin costo de instalación. Te registras en 2 minutos y subes tu catálogo.</span><span class="go">Registrarme →</span></a>
+  <p class="incl-1">Las tres incluyen soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.</p>
+  <details class="cmp">
+    <summary>Comparar los 3 planes en detalle</summary>
+    <div class="cmp-in">
+      <div class="cmp-scroll"><table>
+        <thead><tr><th scope="col"><span class="sr">Detalle</span></th><th scope="col">Estándar</th><th scope="col" class="h">Pro</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+          <tr class="grp"><th colspan="4" scope="colgroup">Precio</th></tr>
+          <tr><th scope="row">Implementación <small>mitad al empezar, mitad al recibirlo</small></th><td>S/ 490</td><td class="h">S/ 990</td><td>desde S/ 1,790</td></tr>
+          <tr><th scope="row">Mensualidad <small>empieza cuando lo recibes funcionando</small></th><td>S/ 249</td><td class="h">S/ 449</td><td>desde S/ 749</td></tr>
+          <tr><th scope="row">Respuestas al mes</th><td>3,000</td><td class="h">6,000</td><td>12,000</td></tr>
+          <tr class="grp"><th colspan="4" scope="colgroup">Atención</th></tr>
+          <tr><th scope="row">Canales</th><td>WhatsApp</td><td class="h">WhatsApp, Instagram y Facebook</td><td>WhatsApp, Instagram y Facebook</td></tr>
+          <tr><th scope="row">Responde 24/7 como una persona</th><td><i class="y">Sí</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Envía fotos, videos y precios</th><td><i class="y">Sí</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Te avisa cuando quieren hablar contigo</th><td><i class="y">Sí</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr class="grp"><th colspan="4" scope="colgroup">Ventas</th></tr>
+          <tr><th scope="row">Regatea dentro de tus descuentos</th><td><i class="n">No</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Toma pedidos y cobra con QR de Yape</th><td><i class="n">No</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Te avisa cuando un cliente está listo para pagar</th><td><i class="n">No</i></td><td class="h"><i class="y">Sí</i></td><td><i class="y">Sí</i></td></tr>
+          <tr class="grp"><th colspan="4" scope="colgroup">Equipo y control</th></tr>
+          <tr><th scope="row">Sistema de ventas: chats y ventas en un solo lugar <small>desde el celular o la computadora</small></th><td><i class="n">No</i></td><td class="h"><i class="n">No</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Resumen con gráficos y reportes PDF o Excel</th><td><i class="n">No</i></td><td class="h"><i class="n">No</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">IA más avanzada: audios, preguntas difíciles y regateos complicados</th><td><i class="n">No</i></td><td class="h"><i class="n">No</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Tu equipo entra a la conversación sin cortes</th><td><i class="n">No</i></td><td class="h"><i class="n">No</i></td><td><i class="y">Sí</i></td></tr>
+          <tr><th scope="row">Sabes a quién volver a escribir</th><td><i class="n">No</i></td><td class="h"><i class="n">No</i></td><td><i class="y">Sí</i></td></tr>
+        </tbody>
+      </table></div>
+      <ul class="cmp-notes">
+        <li>Responder a tus clientes no tiene costo extra de WhatsApp.</li>
+        <li>Si un mes necesitas más respuestas, puedes sumar un paquete adicional.</li>
+        <li>Los mensajes que envíes por tu cuenta después de 24 horas los cobra Meta aparte, según su tarifa.</li>
+        <li>En Premium, el precio final depende del tamaño de tu equipo; te lo confirmamos antes de empezar.</li>
+      </ul>
+    </div>
+  </details>
 </div></section>
 
-<section><div class="wrap">
-  <h2 class="center">Preguntas rápidas</h2>
+<section id="preguntas"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <h2>Preguntas frecuentes</h2>
+    <p>¿Tienes otra duda? Escríbenos por WhatsApp y te respondemos.</p>
+    <a class="btn sec sm" href="#" data-wa="Hola ATS, tengo una pregunta sobre el asistente con IA."><svg><use href="#wa"/></svg>Hacer una pregunta</a>
+  </div>
   <div class="faq">
-    <details><summary>¿Se nota que es un robot?</summary><p>No. Responde de forma cercana y natural, como una persona de tu equipo.</p></details>
-    <details><summary>¿Tengo que pagar todo por adelantado?</summary><p>No. Pagas la mitad de la implementación al empezar y la otra mitad cuando te entregamos tu asistente funcionando. La mensualidad empieza recién desde la entrega.</p></details>
-    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros lo instalamos y lo dejamos funcionando.</p></details>
-    <details><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente lo pasa a un asesor de tu equipo.</p></details>
-    <details><summary>¿Tengo que darles mis contraseñas?</summary><p>No. Nunca te pedimos contraseñas: tú nos das acceso desde tu cuenta de Meta Business y lo puedes quitar cuando quieras.</p></details>
-    <details><summary>¿WhatsApp me cobra aparte?</summary><p>Responder a tus clientes está incluido en tu mensualidad. Solo si tú envías mensajes por tu cuenta después de 24 horas (por ejemplo, campañas), Meta los cobra directamente.</p></details>
+    <details name="faq"><summary>¿Se nota que es un robot?</summary><p>No. Escribe de forma cercana y natural, como una persona de tu equipo: saluda, entiende lo que el cliente pregunta con sus propias palabras y responde con tus productos y precios reales.</p></details>
+    <details name="faq"><summary>¿Cuánto pago y cuándo?</summary><p>La implementación se paga en dos partes: la mitad al empezar y la otra mitad cuando te entregamos tu asistente funcionando. La mensualidad empieza recién desde la entrega. Nada por adelantado completo.</p></details>
+    <details name="faq"><summary>¿Necesito saber de tecnología?</summary><p>No. Tú nos pasas tus productos, fotos y precios; nosotros lo configuramos, lo probamos y te lo entregamos funcionando.</p></details>
+    <details name="faq"><summary>¿Y si el cliente quiere hablar con una persona?</summary><p>El asistente te avisa al celular para que tú o alguien de tu equipo siga la conversación. El cliente no se queda sin respuesta mientras tanto.</p></details>
+    <details name="faq"><summary>¿Tengo que darles mis contraseñas?</summary><p>No. Nunca te pedimos contraseñas. Usamos la conexión oficial de Meta: tú nos das acceso desde tu cuenta de Meta Business y lo puedes quitar cuando quieras.</p></details>
+    <details name="faq"><summary>¿Puedo cambiar productos y precios después?</summary><p>Sí. Está incluido en tu mensualidad: nos escribes por WhatsApp y actualizamos productos, precios y respuestas cuando lo necesites.</p></details>
+    <details name="faq"><summary>¿Qué pasa si se acaban las respuestas del mes?</summary><p>Puedes sumar un paquete adicional solo para ese mes, sin cambiar de plan.</p></details>
+    <details name="faq"><summary>¿WhatsApp me cobra aparte?</summary><p>Responder a tus clientes está incluido en tu mensualidad. Solo si tú envías mensajes por tu cuenta después de 24 horas (por ejemplo, campañas), Meta los cobra directamente, según su tarifa.</p></details>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="cierre"><div class="wrap">
   <div class="final center">
-    <h2>¿Listo para vender en automático?</h2>
-    <p>Escríbenos y te lo explicamos en 2 minutos.</p>
-    <a class="btn wa big" href="#" data-wa="Hola ATS, quiero empezar con el asistente con IA."><svg><use href="#wa"/></svg>Hablar por WhatsApp</a>
+    <img class="final-logo" src="img/logo-128.webp" alt="" width="64" height="64">
+    <h2>Que tu negocio venda<br>mientras tú descansas.</h2>
+    <p>Escríbenos y te lo explicamos en 2 minutos, con un ejemplo de un negocio como el tuyo.</p>
+    <div class="final-ctas">
+      <a class="btn pri big" href="#" data-wa="Hola ATS, quiero empezar con el asistente con IA."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="link" href="#planes">Ver planes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+    <ul class="final-trust">
+      <li>Pagas la mitad cuando ya funciona</li>
+      <li>Sin contraseñas: conexión oficial de Meta</li>
+      <li>Empresa peruana con RUC</li>
+    </ul>
   </div>
 </div></section>
 
 </main>
 
-<footer><div class="wrap"><div class="legal"><b>Automatic Systems S.R.L.</b> · RUC 20481708894 · Trujillo, La Libertad, Perú</div>Automatic Systems (ATS) · Automatización con IA y cámaras de seguridad</div></footer>
+<footer><div class="wrap">
+  <div class="ft">
+    <div class="ft-brand">
+      <div class="ft-logo"><img src="img/logo-128.webp" alt="" width="36" height="36"><b>Automatic Systems</b></div>
+      <p>Asistentes con IA para WhatsApp, Instagram y Facebook. También instalamos cámaras de seguridad.</p>
+    </div>
+    <nav class="ft-col" aria-label="Contacto">
+      <h3>Contacto</h3>
+      <a href="#" data-wa="Hola ATS, quiero información del asistente con IA.">WhatsApp 967 580 181</a>
+      <a href="mailto:contacto@automaticsystemsats.com">contacto@automaticsystemsats.com</a>
+      <span>Trujillo, La Libertad, Perú</span>
+    </nav>
+    <nav class="ft-col" aria-label="Sitio">
+      <h3>ATS</h3>
+      <a href="#planes">Planes y precios</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+      <a href="registro/">Registro desde S/ 99</a>
+      <a href="https://automaticsystemsats.com/" target="_blank" rel="noopener">Catálogo de cámaras</a>
+    </nav>
+    <nav class="ft-col" aria-label="Legal">
+      <h3>Legal</h3>
+      <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/terminos" target="_blank" rel="noopener">Términos del servicio</a>
+      <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/privacidad" target="_blank" rel="noopener">Política de privacidad</a>
+      <a href="eliminar-datos/">Eliminar mis datos</a>
+      <a class="lr" href="libro-reclamaciones/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6.5a2 2 0 0 1 2 2V20a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.5h-6.5a2 2 0 0 0-2 2V20a1.8 1.8 0 0 1 1.8-1.8H20z"/></svg>Libro de Reclamaciones</a>
+    </nav>
+  </div>
+  <div class="ft-legal"><span>© <span id="anio">2026</span> <b>Automatic Systems S.R.L.</b></span><span>RUC 20481708894</span><span>Mz. M3 Lote 24, Urb. Covicorti, Trujillo, La Libertad</span></div>
+</div></footer>
 
-<div class="sticky"><a class="btn wa" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a></div>
+<div class="sticky"><a class="btn pri" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a></div>
 <a class="float" href="#" data-wa="Hola ATS, quiero información del asistente con IA." aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
+<script>
+// Interruptor Light / Dark de vidrio (ATS).
+// Arma el dibujo dentro de cualquier botón con el atributo data-luz.
+// No cambia el tema por su cuenta: eso lo sigue haciendo el código de cada app;
+// aquí solo se pone la animación y se avisa a lectores de pantalla el estado.
+(function () {
+  const SOL = '<svg class="luz-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></g></svg>';
+  const LUNA = '<svg class="luz-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.7 8.7 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.3 15a.6.6 0 0 0-.7-.8z"/></svg>';
+  const raiz = document.documentElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const oscuro = () => raiz.dataset.theme === 'dark';
+
+  function marcar(b) {
+    b.setAttribute('aria-checked', String(oscuro()));
+    const t = oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    b.title = t; b.setAttribute('aria-label', t);
+  }
+  function montar(b) {
+    if (b.dataset.luzListo) return;
+    b.dataset.luzListo = '1';
+    b.classList.add('luz');
+    b.type = 'button';
+    b.setAttribute('role', 'switch');
+    b.innerHTML =
+      '<span class="luz-pista" aria-hidden="true"><span class="luz-txt luz-claro">Light</span><span class="luz-txt luz-oscuro">Dark</span></span>' +
+      '<span class="luz-perilla" aria-hidden="true"><span class="luz-aro"></span><span class="luz-disco">' + SOL + LUNA + '</span></span>';
+    // Antes de que la app cambie el tema: encender el fundido de colores y el estirón del aro.
+    b.addEventListener('click', () => {
+      if (quieto.matches) return;
+      raiz.classList.add('luz-cambia');
+      b.classList.remove('luz-viaja'); void b.offsetWidth; b.classList.add('luz-viaja');
+      clearTimeout(b._luzT);
+      b._luzT = setTimeout(() => { raiz.classList.remove('luz-cambia'); b.classList.remove('luz-viaja'); }, 760);
+    }, true);
+    marcar(b);
+  }
+  const todos = () => document.querySelectorAll('[data-luz]').forEach(montar);
+  new MutationObserver(() => document.querySelectorAll('[data-luz]').forEach(marcar))
+    .observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', todos); else todos();
+  window.ATSLuz = { montar, todos };
+})();
+// Tema de la página: alterna Light/Dark y lo recuerda en este equipo
+(function(){const r=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),b=document.getElementById('tema');
+const pinta=()=>{if(m)m.content=r.dataset.theme==='light'?'#f5f5f7':'#050506'};pinta();
+b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('ats-web-tema',r.dataset.theme)}catch(e){}pinta()});})();
+</script>
 <script>
 {
 const WA='51967580181';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const S=[['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],['media','EZVIZ H6c · 2K · S/ 109'],['audio','¿Me las dejas en S/ 95 si llevo 2?'],['b','Por 2 te las dejo en S/ 99 c/u. ¿Te las separo?'],['c','Ya, sepáramelas 🙌'],['b','¡Listo! ✅ Aquí tienes el QR para pagar con Yape:'],['qr','Total S/ 198.00'],['sys','🎯 Aviso al dueño: cliente listo para comprar']];
-const chat=document.getElementById('chat');let i=0;
+// Chat del hero: una conversación por rubro, cambia sola y se puede elegir con las pastillas
+const R=[
+  {tab:'Cámaras',name:'Tienda de cámaras',logo:true,s:[
+    ['c','Hola, ¿tienen cámaras Wi-Fi para mi tienda?'],
+    ['b','¡Hola! 👋 Sí. Te recomiendo la EZVIZ H6c: gira 360° y tiene visión nocturna. Cuesta S/ 109.'],
+    ['media','EZVIZ H6c · 2K · S/ 109'],
+    ['audio','¿Me las dejas en S/ 95 si llevo 2?'],
+    ['b','Por 2 te las dejo en S/ 99 c/u. ¿Te las separo?'],
+    ['c','Ya, sepáramelas 🙌'],
+    ['qr','Total S/ 198.00'],
+    ['sys','🎯 Aviso al dueño: cliente listo para pagar']]},
+  {tab:'Restaurante',name:'Cevichería Mar Azul',ini:'MA',color:'#0e7490',s:[
+    ['c','Buenas, ¿hacen delivery a Víctor Larco?'],
+    ['b','¡Hola! 🐟 Sí, llegamos en unos 35 minutos. Este es el menú de hoy:'],
+    ['card',{t:'Menú de hoy',r:[['Ceviche clásico','S/ 28'],['Arroz con mariscos','S/ 32'],['Chicharrón de pescado','S/ 30']]}],
+    ['c','2 ceviches y 1 arroz, porfa'],
+    ['b','Listo: 2 ceviches + 1 arroz con mariscos = S/ 88. ¿A qué dirección lo enviamos?'],
+    ['c','Av. Larco 1250, dpto. 302'],
+    ['qr','Total S/ 88.00'],
+    ['sys','🎯 Aviso al dueño: pedido nuevo de S/ 88']]},
+  {tab:'Ropa',name:'Boutique Alma',ini:'BA',color:'#9d174d',s:[
+    ['c','Hola, ¿el vestido negro de la foto tiene talla M?'],
+    ['b','¡Hola! 😊 Sí, tenemos en M. Te paso los detalles:'],
+    ['card',{t:'Vestido midi',r:[['Tallas','S · M · L'],['Colores','Negro · Olivo'],['Precio','S/ 89']]}],
+    ['c','¿Hacen envíos a Lima?'],
+    ['b','Sí, por agencia en 2 a 3 días (S/ 12). ¿Te lo separo en M, color negro?'],
+    ['c','Sí, porfa 🙌'],
+    ['qr','Total S/ 101.00'],
+    ['sys','🎯 Aviso a la dueña: venta lista para confirmar']]},
+  {tab:'Ferretería',name:'Ferretería El Maestro',ini:'EM',color:'#b45309',s:[
+    ['audio','Necesito 10 bolsas de cemento y 2 kilos de clavos de 3 pulgadas'],
+    ['b','¡Claro, maestro! Te armo la cotización:'],
+    ['card',{t:'Cotización',r:[['10 bolsas de cemento','S/ 295'],['2 kg de clavos 3"','S/ 14'],['Total','S/ 309']]}],
+    ['c','¿Me lo llevan a la obra?'],
+    ['b','Sí, mañana entre 8 y 10 a. m., sin costo por ser más de S/ 250. ¿Confirmo?'],
+    ['c','Confirmado 👍'],
+    ['qr','Total S/ 309.00'],
+    ['sys','🎯 Aviso al dueño: pedido de S/ 309 para mañana']]}
+];
+const chat=document.getElementById('chat'),av=document.getElementById('av'),nego=document.getElementById('nego'),who=document.getElementById('who'),rub=document.getElementById('rubros');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=[...document.querySelectorAll('#steps li')];
+const STEP={b:0,audio:0,media:1,card:1,qr:2,sys:3};
+function mark(k){if(!(k in STEP))return;steps.forEach((li,n)=>li.classList.toggle('on',n===STEP[k]))}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function add(k,t){const d=document.createElement('div');
-  if(k==='media'||k==='qr'){d.className='msg b media'+(k==='qr'?' qr':'');d.innerHTML='<div class="ph"><img src="img/'+(k==='qr'?'qr-pago.png':'producto-demo.webp')+'" alt=""></div><div class="cap"></div>';const c=d.querySelector('.cap');if(k==='qr')c.innerHTML='<b style="color:#c084fc">Yape</b> · ';c.appendChild(document.createTextNode(t))}
-  else if(k==='audio'){d.className='msg c audio';let w='';for(let n=0;n<22;n++)w+='<i style="height:'+(5+Math.round(Math.abs(Math.sin(n*1.7))*13))+'px"></i>';d.innerHTML='<div class="vn"><span class="pl">▶</span><span class="wv">'+w+'</span><span class="du">0:04</span></div><div class="tr"><span>📝 Transcrito:</span> </div>';d.querySelector('.tr').appendChild(document.createTextNode('«'+t+'»'))}
+  if(k==='media'||k==='qr'){d.className='msg b media'+(k==='qr'?' qr':'');d.innerHTML='<div class="ph"><img src="img/'+(k==='qr'?'qr-pago.png':'producto-demo-420.webp')+'" alt=""></div><div class="cap">'+(k==='qr'?'<b style="color:#c084fc">Yape</b> · ':'')+esc(t)+'</div>'}
+  else if(k==='card'){d.className='msg b card';d.innerHTML='<div class="card-h">'+esc(t.t)+'</div>'+t.r.map(([a,b])=>'<div class="card-r'+(a==='Total'?' tot':'')+'"><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')}
+  else if(k==='audio'){d.className='msg c audio';let w='';for(let n=0;n<22;n++)w+='<i style="height:'+(5+Math.round(Math.abs(Math.sin(n*1.7))*13))+'px"></i>';d.innerHTML='<div class="vn"><span class="pl">▶</span><span class="wv">'+w+'</span><span class="du">0:04</span></div><div class="tr"><span>📝 Transcrito:</span> «'+esc(t)+'»</div>'}
   else{d.className='msg '+k;d.textContent=t}
   chat.appendChild(d);while(chat.children.length>6)chat.firstChild.remove();mark(k)}
-const steps=[...document.querySelectorAll('#steps li')];
-const STEP={b:0,audio:0,media:1,qr:2,sys:3};
-function mark(k){if(still||!(k in STEP))return;steps.forEach((li,n)=>li.classList.toggle('on',n===STEP[k]))}
-function next(){if(i>=S.length){setTimeout(()=>{chat.innerHTML='';i=0;next()},4000);return}
-  const [k,t]=S[i++];
-  if(k!=='c'&&k!=='sys'&&!still){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);setTimeout(()=>{ty.remove();add(k,t);setTimeout(next,1500)},1000)}
-  else{add(k,t);setTimeout(next,k==='audio'?2300:k==='c'?1200:1600)}}
-if(still)S.forEach(([k,t])=>add(k,t));else next();
+function cabecera(x){av.style.background=x.logo?'#fff':x.color;av.innerHTML=x.logo?'<img src="img/logo-128.webp" alt="">':esc(x.ini);nego.textContent=x.name}
+R.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.textContent=x.tab;b.onclick=()=>play(n);rub.appendChild(b)});
+const tabs=[...rub.children];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let tok=0;
+async function play(n){const my=++tok,x=R[n];
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  if(still){chat.innerHTML='';cabecera(x);x.s.forEach(([k,t])=>add(k,t));return}
+  chat.classList.add('out');who.classList.add('out');await wait(chat.children.length?380:0);if(my!==tok)return;
+  chat.innerHTML='';cabecera(x);chat.classList.remove('out');steps.forEach(li=>li.classList.remove('on'));who.classList.remove('out');
+  for(const [k,t] of x.s){if(my!==tok)return;
+    if(k!=='c'&&k!=='sys'&&k!=='audio'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);await wait(950);if(my!==tok)return;ty.remove()}
+    add(k,t);await wait(k==='audio'?2400:k==='c'?1300:k==='card'?2200:1700)}
+  await wait(3800);if(my===tok)play((n+1)%R.length)}
+play(0);
+document.getElementById('anio').textContent=new Date().getFullYear();
+// Aparición suave al bajar: cada grupo entra escalonado
+if(!still&&'IntersectionObserver' in window){
+  const grupos=['section h2','.founder','.small','.plans .plan','.incl-1','.cmp','#demo .vbox','#demo .after','.how li','.faq-head','.faq details','.final > *','.ft > *','.ft-legal'];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  grupos.forEach(s=>document.querySelectorAll(s).forEach((el,i,all)=>{if(el.closest('.hero'))return;el.dataset.rv='';el.style.setProperty('--d',all.length>1?Math.min(i,6):0);io.observe(el)}));
+  document.documentElement.classList.add('js');
+}
+// Barra fija (celular) y botón flotante: no aparecen mientras se ve el botón del hero ni al llegar al cierre
+if('IntersectionObserver' in window){
+ const st=document.querySelector('.sticky'),fl=document.querySelector('.float'),ver=new Set();
+ const zonas=[[document.querySelector('.hero .ctas'),'hero'],[document.querySelector('#cierre .final-ctas'),'fin'],[document.querySelector('footer'),'fin']];
+ const upd=()=>{const fin=[...ver].some(el=>el.dataset.k==='fin'),hero=[...ver].some(el=>el.dataset.k==='hero');
+   st.classList.toggle('off',hero||fin);fl.classList.toggle('off',fin)};
+ const obs=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ver.add(e.target):ver.delete(e.target));upd()});
+ zonas.forEach(([el,k])=>{el.dataset.k=k;obs.observe(el)});
+ st.classList.add('off');}
 const v=document.getElementById('vdemo'),p=document.getElementById('vplay');
 p.onclick=()=>{p.remove();v.play().catch(()=>{})};
 }
