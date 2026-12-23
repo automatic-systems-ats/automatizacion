@@ -152,7 +152,7 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);colo
       </div>
     </div>
 
-    <label class="check"><input type="checkbox" id="acepta"><span>Acepto los <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/terminos" target="_blank" rel="noopener">términos del servicio</a> y la <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+    <label class="check"><input type="checkbox" id="acepta"><span>Acepto los <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/terminos" target="_blank" rel="noopener">términos del servicio</a> y la <a href="https://automaticsystemsats.com/privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
     <button class="btn main" id="enviar" type="submit">Registrar mi negocio</button>
     <p class="err" id="err" role="alert"></p>
     <p class="fine">No cobramos nada todavía. Primero te escribimos para confirmar y conectar tu número.</p>
@@ -167,7 +167,7 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);colo
   <p class="warn">No compartas este enlace: quien lo tenga puede editar tu catálogo. Si lo pierdes, escríbenos y te damos uno nuevo.</p>
   <div class="acts">
     <a class="btn main" id="ir-panel" href="#" style="width:auto">Ir a mi panel y subir mi catálogo</a>
-    <a class="btn wa" id="guardar-wa" href="#" target="_blank" rel="noopener">Guardarlo en mi WhatsApp</a>
+    <a class="btn wa" id="guardar-wa" data-sin-medir href="#" target="_blank" rel="noopener">Guardarlo en mi WhatsApp</a>
   </div>
   <ol class="next">
     <li><span>1</span>Sube tu catálogo y tus datos en el panel.</li>
@@ -177,7 +177,7 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);colo
 </div>
 </main>
 
-<footer><div class="wrap"><b>Automatic Systems S.R.L.</b> · RUC 20481708894 · Trujillo, La Libertad, Perú</div></footer>
+<footer><div class="wrap"><b>Automatic Systems S.R.L.</b> · RUC 20481708894 · Trujillo, La Libertad, Perú · <button type="button" data-cookies>Preferencias de cookies</button></div></footer>
 
 <script>
 {
@@ -203,6 +203,7 @@ form.addEventListener('submit', async e => {
     $('enlace').value = enlace; $('ir-panel').href = enlace;
     $('guardar-wa').href = 'https://wa.me/51' + wa + '?text=' + encodeURIComponent('Mi panel de ATS (no compartir): ' + enlace);
     $('listo-nombre').textContent = String(d.contacto_nombre).trim().split(/\s+/)[0];
+    window.ATSMedicion?.medir('registro_completo', { plan: d.plan });
     $('paso-form').hidden = true; $('paso-listo').classList.add('on'); scrollTo({ top: 0 });
   } catch (x) { fail(x.message || 'No pudimos registrarte. Revisa tu conexión e intenta de nuevo.'); }
   finally { btn.disabled = false; btn.textContent = 'Registrar mi negocio'; }
@@ -214,5 +215,6 @@ $('copiar').addEventListener('click', async () => {
 });
 }
 </script>
+<script src="../medicion.js"></script>
 </body>
 </html>

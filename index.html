@@ -365,6 +365,7 @@ footer{text-align:left;padding:clamp(56px,7vw,88px) 0 40px;font-size:14px}
 .ft-col h3{margin:0 0 4px;font:600 12px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .ft-col a{text-decoration:none;color:var(--soft);transition:color .2s;overflow-wrap:anywhere}
 .ft-col a:hover{color:var(--ink)}
+.ft-col [data-cookies]{text-decoration:none;color:var(--soft);text-align:left}.ft-col [data-cookies]:hover{color:var(--ink)}
 .ft-col .lr{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 14px 8px 11px;border-radius:12px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-weight:500}
 .ft-col .lr svg{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linejoin:round}
 .ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:24px;font-size:13px}
@@ -539,7 +540,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
 <header><div class="wrap bar">
   <img src="img/logo-128.webp" alt="ATS" width="40" height="40">
   <div class="brand">Automatic Systems<small>Automatización con IA</small></div>
-  <div class="acc"><button id="tema" data-luz type="button" aria-label="Cambiar tema"></button><a class="btn pri sm cta" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos</a></div>
+  <div class="acc"><button id="tema" data-luz type="button" aria-label="Cambiar tema"></button><a class="btn pri sm cta" data-lugar="cabecera" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos</a></div>
 </div></header>
 
 <main>
@@ -549,7 +550,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
     <h1>Tu negocio <em>vende solo</em>, las 24 horas.</h1>
     <p class="lead">Un asistente con IA responde tus chats, envía fotos y cobra con QR.</p>
     <div class="ctas">
-      <a class="btn pri big" href="#" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="btn pri big" href="#" data-lugar="portada" data-wa="Hola ATS, quiero un asistente con IA para mi negocio."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
       <a class="link" href="#demo">Ver la demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <p class="note">Pagas la mitad al empezar y la otra mitad cuando ya funciona.</p>
@@ -576,7 +577,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
     <video id="vdemo" src="media/demo.mp4" poster="media/demo-poster.webp" preload="metadata" playsinline controls></video>
     <button class="play" id="vplay" aria-label="Reproducir demo (3:47)"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span></button>
   </div>
-  <div class="after"><a class="btn pri" href="#" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
+  <div class="after"><a class="btn pri" href="#" data-lugar="demo" data-wa="Hola ATS, vi la demo y quiero un asistente así para mi negocio."><svg><use href="#wa"/></svg>Quiero uno así</a></div>
 </div></section>
 
 <section id="como"><div class="wrap">
@@ -608,7 +609,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
         <li>Envía fotos, videos y precios sin que tú busques nada.</li>
         <li>Te avisa al celular cuando alguien quiere hablar contigo.</li>
       </ul>
-      <a class="btn sec" href="#" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar)."><svg><use href="#wa"/></svg>Elegir Estándar</a>
+      <a class="btn sec" href="#" data-plan="Estándar" data-wa="Hola ATS, quiero que mi WhatsApp responda solo (plan Estándar)."><svg><use href="#wa"/></svg>Elegir Estándar</a>
     </article>
     <article class="plan hot">
       <p class="tier">Pro <span class="pill">Recomendado</span></p>
@@ -622,7 +623,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
         <li><b>Regatea por ti</b> sin pasar los descuentos que tú decides.</li>
         <li>Toma el pedido y cobra con tu QR de Yape.</li>
       </ul>
-      <a class="btn pri" href="#" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Elegir Pro</a>
+      <a class="btn pri" href="#" data-plan="Pro" data-wa="Hola ATS, quiero vender en todas mis redes (plan Pro)."><svg><use href="#wa"/></svg>Elegir Pro</a>
     </article>
     <article class="plan gold">
       <p class="tier">Premium <span class="pill">Para equipos</span></p>
@@ -636,7 +637,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
         <li>Reportes del mes en <b>PDF o Excel</b> con un botón.</li>
         <li>Tu equipo entra a la conversación cuando hace falta.</li>
       </ul>
-      <a class="btn sec" href="#" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><svg><use href="#wa"/></svg>Elegir Premium</a>
+      <a class="btn sec" href="#" data-plan="Premium" data-wa="Hola ATS, quiero el plan Premium para mi equipo."><svg><use href="#wa"/></svg>Elegir Premium</a>
     </article>
   </div>
   <p class="incl-1">Las tres incluyen soporte por WhatsApp y cambios de productos, precios y respuestas cuando los necesites.</p>
@@ -681,7 +682,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
   <div class="faq-head">
     <h2>Preguntas frecuentes</h2>
     <p>¿Tienes otra duda? Escríbenos por WhatsApp y te respondemos.</p>
-    <a class="btn sec sm" href="#" data-wa="Hola ATS, tengo una pregunta sobre el asistente con IA."><svg><use href="#wa"/></svg>Hacer una pregunta</a>
+    <a class="btn sec sm" href="#" data-lugar="preguntas" data-wa="Hola ATS, tengo una pregunta sobre el asistente con IA."><svg><use href="#wa"/></svg>Hacer una pregunta</a>
   </div>
   <div class="faq">
     <details name="faq"><summary>¿Se nota que es un robot?</summary><p>No. Escribe de forma cercana y natural, como una persona de tu equipo: saluda, entiende lo que el cliente pregunta con sus propias palabras y responde con tus productos y precios reales.</p></details>
@@ -701,7 +702,7 @@ html.luz-cambia :not(.luz, .luz *)::after {
     <h2>Que tu negocio venda<br>mientras tú descansas.</h2>
     <p>Escríbenos y te lo explicamos en 2 minutos, con un ejemplo de un negocio como el tuyo.</p>
     <div class="final-ctas">
-      <a class="btn pri big" href="#" data-wa="Hola ATS, quiero empezar con el asistente con IA."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
+      <a class="btn pri big" href="#" data-lugar="cierre" data-wa="Hola ATS, quiero empezar con el asistente con IA."><svg><use href="#wa"/></svg>Quiero mi asistente</a>
       <a class="link" href="#planes">Ver planes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
     <ul class="final-trust">
@@ -736,16 +737,17 @@ html.luz-cambia :not(.luz, .luz *)::after {
     <nav class="ft-col" aria-label="Legal">
       <h3>Legal</h3>
       <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/terminos" target="_blank" rel="noopener">Términos del servicio</a>
-      <a href="https://n8n-production-a754f6e1.up.railway.app/webhook/privacidad" target="_blank" rel="noopener">Política de privacidad</a>
+      <a href="https://automaticsystemsats.com/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>
       <a href="eliminar-datos/">Eliminar mis datos</a>
+      <button type="button" data-cookies>Preferencias de cookies</button>
       <a class="lr" href="libro-reclamaciones/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6.5a2 2 0 0 1 2 2V20a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.5h-6.5a2 2 0 0 0-2 2V20a1.8 1.8 0 0 1 1.8-1.8H20z"/></svg>Libro de Reclamaciones</a>
     </nav>
   </div>
   <div class="ft-legal"><span>© <span id="anio">2026</span> <b>Automatic Systems S.R.L.</b></span><span>RUC 20481708894</span><span>Mz. M3 Lote 24, Urb. Covicorti, Trujillo, La Libertad</span></div>
 </div></footer>
 
-<div class="sticky"><a class="btn pri" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a></div>
-<a class="float" href="#" data-wa="Hola ATS, quiero información del asistente con IA." aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="sticky"><a class="btn pri" data-lugar="barra_celular" href="#" data-wa="Hola ATS, quiero información del asistente con IA."><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a></div>
+<a class="float" data-lugar="flotante" href="#" data-wa="Hola ATS, quiero información del asistente con IA." aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
 // Interruptor Light / Dark de vidrio (ATS).
@@ -883,7 +885,12 @@ if('IntersectionObserver' in window){
  st.classList.add('off');}
 const v=document.getElementById('vdemo'),p=document.getElementById('vplay');
 p.onclick=()=>{p.remove();v.play().catch(()=>{})};
+// Medición (medicion.js): demo y llegada a los planes, una vez por visita
+v.addEventListener('play',()=>window.ATSMedicion?.medir('ver_demo'),{once:true});
+v.addEventListener('timeupdate',function mitad(){if(v.duration&&v.currentTime>v.duration/2){v.removeEventListener('timeupdate',mitad);window.ATSMedicion?.medir('demo_mitad')}});
+if('IntersectionObserver' in window){const pl=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&window.ATSMedicion?.medir('ver_planes'))pl.disconnect()},{threshold:[0,.1,.2,.3,.4,.5],rootMargin:'0px 0px -40% 0px'});pl.observe(document.getElementById('planes'))}
 }
 </script>
+<script src="medicion.js"></script>
 </body>
 </html>
